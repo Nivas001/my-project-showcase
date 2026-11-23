@@ -13,6 +13,7 @@ import {
   Terminal as TerminalIcon,
 } from "lucide-react";
 import { site, canonical } from "@/lib/site";
+import { jsonLd, ogUrl, personSchema, PERSON_ID, WEBSITE_ID } from "@/lib/seo";
 import {
   CheckMark,
   HandNote,
@@ -34,9 +35,9 @@ import { Reveal } from "@/components/Reveal";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactHero } from "@/components/contact/ContactHero";
 
-const TITLE = "Contact — Srinivas M";
+const TITLE = "Hire Srinivas M — Website & App Developer in Pondicherry";
 const DESCRIPTION =
-  "Get in touch with Srinivas M about full-stack, Python or Flutter work. Email, phone, GitHub and LinkedIn — plus a console that talks back.";
+  "Need a website or mobile app built? Contact Srinivas M, full-stack developer in Pondicherry — email, phone or WhatsApp. Replies within a day. Remote work welcome.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -45,6 +46,21 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+      ogUrl("/contact"),
+    ],
+    scripts: [
+      jsonLd(personSchema, {
+        "@type": "ContactPage",
+        "@id": `${site.url}/contact#page`,
+        url: `${site.url}/contact`,
+        name: TITLE,
+        description: DESCRIPTION,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": PERSON_ID },
+        mainEntity: { "@id": PERSON_ID },
+      }),
     ],
     links: [canonical("/contact")],
   }),

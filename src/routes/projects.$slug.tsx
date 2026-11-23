@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { projectQuery } from "@/lib/queries";
 import { toAbsoluteUrl, prettyUrl, shortTitle, canonical, site } from "@/lib/site";
+import { jsonLd, ogUrl, PERSON_ID, WEBSITE_ID } from "@/lib/seo";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { DocViewer } from "@/components/DocViewer";
 import { DesignBoard } from "@/components/DesignBoard";
@@ -58,6 +59,7 @@ export const Route = createFileRoute("/projects/$slug")({
     }
     const { project } = loaderData;
     const title = `${project.title} — Srinivas M`;
+    const path = `/projects/${project.slug}`;
     // Curated media is served from this site (a root-relative path); crawlers
     // need an absolute URL for og:image.
     const first = project.screenshots[0];
@@ -79,8 +81,25 @@ export const Route = createFileRoute("/projects/$slug")({
               { name: "twitter:image", content: image },
             ]
           : []),
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: project.summary },
+        ogUrl(path),
       ],
-      links: [canonical(`/projects/${project.slug}`)],
+      scripts: [
+        jsonLd({
+          "@type": "CreativeWork",
+          "@id": `${site.url}${path}#work`,
+          url: `${site.url}${path}`,
+          name: project.title,
+          description: project.summary,
+          ...(image ? { image } : {}),
+          keywords: project.tech.join(", "),
+          creator: { "@id": PERSON_ID },
+          author: { "@id": PERSON_ID },
+          isPartOf: { "@id": WEBSITE_ID },
+        }),
+      ],
+      links: [canonical(path)],
     };
   },
   notFoundComponent: ProjectMissing,

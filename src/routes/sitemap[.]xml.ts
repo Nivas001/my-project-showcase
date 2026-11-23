@@ -23,6 +23,10 @@ const STATIC_ENTRIES: Entry[] = [
   { path: "/contact", changefreq: "monthly", priority: "0.7" },
   { path: "/fun", changefreq: "monthly", priority: "0.4" },
   { path: "/horror", changefreq: "monthly", priority: "0.4" },
+  { path: "/apps", changefreq: "monthly", priority: "0.4" },
+  { path: "/play/ship-it", changefreq: "monthly", priority: "0.4" },
+  { path: "/wall", changefreq: "monthly", priority: "0.3" },
+  { path: "/genz", changefreq: "monthly", priority: "0.3" },
 ];
 
 function urlTag({ path, changefreq, priority }: Entry, lastmod: string) {

@@ -11,6 +11,7 @@ import {
   toEmbedUrl,
   canonical,
 } from "@/lib/site";
+import { jsonLd, ogUrl, personSchema, PERSON_ID, WEBSITE_ID } from "@/lib/seo";
 import { certificatesQuery, skillGroupsQuery, experiencesQuery } from "@/lib/queries";
 import { experiencePeriod } from "@/lib/experiences";
 import { accentFor, accentSurface } from "@/lib/accents";
@@ -33,7 +34,7 @@ import { StudioStory } from "@/components/about/StudioStory";
 import { VideoScreening } from "@/components/about/VideoScreening";
 import { Showreel } from "@/components/about/Showreel";
 
-const TITLE = "About — Srinivas";
+const TITLE = "About Srinivas M — Full-Stack Developer, Pondicherry";
 const DESCRIPTION =
   "Srinivas: full-stack engineer in Pondicherry. Background, stack, education and certifications, plus a video introduction and a 75-second showreel.";
 
@@ -44,6 +45,20 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+      ogUrl("/about"),
+    ],
+    scripts: [
+      jsonLd(personSchema, {
+        "@type": "ProfilePage",
+        "@id": `${site.url}/about#page`,
+        url: `${site.url}/about`,
+        name: TITLE,
+        description: DESCRIPTION,
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: { "@id": PERSON_ID },
+      }),
     ],
     links: [canonical("/about")],
   }),

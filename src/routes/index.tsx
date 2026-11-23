@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery, useQuery } from "@tanstack/react-query";
-import { site, canonical } from "@/lib/site";
+import { canonical } from "@/lib/site";
+import { jsonLd, ogUrl, personSchema, serviceSchema, websiteSchema } from "@/lib/seo";
 import { projectsQuery, skillGroupsQuery } from "@/lib/queries";
 import { Gate } from "@/components/home/Gate";
 import { Intro } from "@/components/home/Intro";
@@ -27,39 +28,9 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: DESCRIPTION },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
+      ogUrl("/"),
     ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: "Srinivas M",
-          jobTitle: "Full-stack Engineer",
-          email: `mailto:${site.email}`,
-          telephone: site.phone,
-          url: "https://nivas.tech",
-          sameAs: [site.github, site.linkedin],
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Pondicherry",
-            addressCountry: "IN",
-          },
-          alumniOf: {
-            "@type": "CollegeOrUniversity",
-            name: "Pondicherry University",
-          },
-          knowsAbout: [
-            "Full-stack development",
-            "React",
-            "TypeScript",
-            "Python",
-            "Flutter",
-            "Natural language processing",
-          ],
-        }),
-      },
-    ],
+    scripts: [jsonLd(personSchema, websiteSchema, serviceSchema)],
     links: [canonical("/")],
   }),
   component: Home,
