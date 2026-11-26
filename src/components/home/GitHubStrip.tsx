@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/site";
-import { EASE } from "./fx";
+import { ActivityTerrain } from "./ActivityTerrain";
 
 type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
 type Calendar = { total: Record<string, number>; contributions: Day[] };
@@ -18,7 +17,6 @@ const USER = site.github.split("/").filter(Boolean).pop() ?? "Nivas001";
  * the calendar service is down the strip simply does not render.
  */
 export function GitHubStrip() {
-  const reduced = useReducedMotion();
   const [hover, setHover] = useState<Day | null>(null);
   const [narrow, setNarrow] = useState(false);
   useEffect(() => {
@@ -51,24 +49,6 @@ export function GitHubStrip() {
     retry: 1,
   });
 
-  const weeks = useMemo(() => {
-    const days = calendar.data?.contributions ?? [];
-    const out: (Day | null)[][] = [];
-    let week: (Day | null)[] = [];
-    // Pad the first week so rows are weekdays, Sunday at the top.
-    const first = days[0] ? new Date(`${days[0].date}T00:00:00`).getDay() : 0;
-    for (let i = 0; i < first; i++) week.push(null);
-    for (const d of days) {
-      week.push(d);
-      if (week.length === 7) {
-        out.push(week);
-        week = [];
-      }
-    }
-    if (week.length) out.push(week);
-    return out;
-  }, [calendar.data]);
-
   const stats = useMemo(() => {
     const days = calendar.data?.contributions ?? [];
     const total = calendar.data?.total?.["lastYear"] ?? days.reduce((n, d) => n + d.count, 0);
@@ -84,7 +64,10 @@ export function GitHubStrip() {
   }, [calendar.data]);
 
   // Phones get the last five months, at a size a finger can read.
-  const shownWeeks = narrow ? weeks.slice(-22) : weeks;
+  const shownDays = useMemo(() => {
+    const days = calendar.data?.contributions ?? [];
+    return narrow ? days.slice(-22 * 7) : days;
+  }, [calendar.data, narrow]);
 
   const lastPush = events.data?.find((e) => e.type === "PushEvent");
   const repos = new Set(events.data?.map((e) => e.repo.name.split("/").pop()) ?? []);
@@ -113,50 +96,16 @@ export function GitHubStrip() {
         </a>
       </div>
 
-      <div className="relative mt-8">
+      <div className="relative mt-6">
         {calendar.data ? (
-          <motion.div
-            className="grid w-full gap-[2px] sm:gap-[3px]"
-            style={{ gridTemplateColumns: `repeat(${shownWeeks.length}, minmax(0, 1fr))` }}
-            initial="out"
-            whileInView="in"
-            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-            onMouseLeave={() => setHover(null)}
-            role="img"
-            aria-label={`${stats.total} GitHub contributions in the last year`}
-          >
-            {shownWeeks.map((week, wi) => (
-              <div key={wi} className="flex flex-col gap-[2px] sm:gap-[3px]">
-                {week.map((day, di) => (
-                  <motion.span
-                    key={di}
-                    onMouseEnter={() => day && setHover(day)}
-                    variants={
-                      reduced
-                        ? {}
-                        : {
-                            out: { opacity: 0, scale: 0.4 },
-                            in: {
-                              opacity: 1,
-                              scale: 1,
-                              transition: {
-                                duration: 0.5,
-                                ease: EASE,
-                                delay: 0.2 + wi * 0.016 + di * 0.012,
-                              },
-                            },
-                          }
-                    }
-                    className={`block aspect-square w-full rounded-[2px] sm:rounded-[3px] ${day ? LEVEL[day.level] : "bg-transparent"} ${
-                      day && hover?.date === day.date ? "ring-1 ring-foreground" : ""
-                    }`}
-                  />
-                ))}
-              </div>
-            ))}
-          </motion.div>
+          <ActivityTerrain
+            days={shownDays}
+            onActive={setHover}
+            label={`${stats.total} GitHub contributions in the last year`}
+            className="h-[clamp(230px,25vw,310px)]"
+          />
         ) : (
-          <div className="h-[95px] w-full animate-pulse rounded-lg bg-secondary/60" />
+          <div className="h-[clamp(230px,25vw,310px)] w-full animate-pulse rounded-lg bg-secondary/60" />
         )}
       </div>
 
