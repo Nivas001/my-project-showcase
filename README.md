@@ -77,6 +77,43 @@ npm run format
 
 Database changes live in `supabase/migrations/`. Code that depends on a newer column falls back gracefully when a migration hasn't been applied yet (see `selectAllProjects` in `src/lib/projects.server.ts`).
 
+## Hosting on Netlify
+
+Netlify project: [nivas-portfolio-4zqu](https://app.netlify.com/projects/nivas-portfolio-4zqu).
+Connect `Nivas001/my-project-showcase` with `main` as the production branch to
+deploy each push automatically, including changes synced from Lovable.
+`netlify.toml` sets Node 24, `npm run build`, and the Nitro `netlify` preset.
+The publish directory is `dist`; Nitro also generates the serverless SSR/API
+handler under `.netlify/functions-internal`. Do not add an `index.html` catch-all.
+
+Set these site environment variables in the Netlify dashboard before deploying:
+
+| Variable | Purpose |
+| --- | --- |
+| `SUPABASE_URL` | Existing Supabase project URL, available to builds and functions |
+| `SUPABASE_PUBLISHABLE_KEY` | Public key for server requests with row-level security |
+| `VITE_SUPABASE_URL` | Same URL, embedded in the browser build |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Same public key, embedded in the browser build |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only Supabase secret/service-role key for storage and trusted writes |
+| `LOVABLE_API_KEY` | Server-only key for the optional AI roast endpoint |
+
+Keep server secrets in Netlify's environment settings, available to builds and
+functions, never in `VITE_*` variables or committed files. Vercel variables marked
+Sensitive cannot be exported; re-enter those values from the original provider.
+The app expects `SUPABASE_SERVICE_ROLE_KEY`, even if the old host used the name
+`SUPABASE_SERVICE_ROLE` or `SUPABASE_SECRET_KEY`. Redeploy after changing variables.
+
+Supabase remains hosted separately: keeping the same project preserves its data,
+users, and storage. Verify the project is active and its URL responds before
+cutting over the domain. Allow the Netlify origin in the authentication provider
+used by the Google sign-in flow (Lovable Cloud), and in Supabase's redirect URL
+settings wherever applicable. Password sign-in does not use an OAuth redirect.
+
+After verifying the Netlify deployment, add `nivas.tech` and `www.nivas.tech` in
+Netlify's domain settings, update the DNS records Netlify supplies, and wait for
+HTTPS to be provisioned. Keeping `nivas.tech` also preserves the site's canonical
+URLs. Local Netlify state and generated functions are gitignored.
+
 ## Working with Lovable
 
 This repository syncs both ways with the Lovable project. Keep `main` in a working state, and **never rewrite pushed history** (no force-push, rebase, amend or squash of pushed commits): Lovable would lose its project history.
