@@ -79,9 +79,10 @@ Database changes live in `supabase/migrations/`. Code that depends on a newer co
 
 ## Hosting on Netlify
 
-Netlify project: [nivas-portfolio-4zqu](https://app.netlify.com/projects/nivas-portfolio-4zqu).
-Connect `Nivas001/my-project-showcase` with `main` as the production branch to
-deploy each push automatically, including changes synced from Lovable.
+Netlify project: [portfolio-nivas](https://app.netlify.com/projects/portfolio-nivas).
+The production deployment builds `Nivas001/my-project-showcase` from `main`.
+Keep this as the production branch to deploy each push automatically, including
+changes synced from Lovable.
 `netlify.toml` sets Node 24, `npm run build`, and the Nitro `netlify` preset.
 The publish directory is `dist`; Nitro also generates the serverless SSR/API
 handler under `.netlify/functions-internal`. Do not add an `index.html` catch-all.
