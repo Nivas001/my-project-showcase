@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Bot, Send, Loader2, Zap, GraduationCap } from "lucide-react";
+import { localRoast } from "@/lib/roast-brain";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -32,7 +33,6 @@ export function RoastBot({ context }: { context?: string | undefined }) {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [thinking, setThinking] = useState(THINKING[0]!);
   const [asked, setAsked] = useState(0);
   const [graduated, setGraduated] = useState(false);
@@ -60,7 +60,6 @@ export function RoastBot({ context }: { context?: string | undefined }) {
   const send = async (text: string) => {
     const trimmed = text.trim().slice(0, 500);
     if (!trimmed || streaming || graduated) return;
-    setError(null);
     setInput("");
     setThinking(THINKING[Math.floor(Math.random() * THINKING.length)]!);
     const count = asked + 1;
@@ -84,15 +83,7 @@ export function RoastBot({ context }: { context?: string | undefined }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: payload }),
       });
-      if (!res.ok || !res.body) {
-        throw new Error(
-          res.status === 429
-            ? "too many roasts. even I need a break. try again in a minute."
-            : res.status === 402
-              ? "my roast budget ran out. embarrassing. for me."
-              : "my circuits glitched. lucky you.",
-        );
-      }
+      if (!res.ok || res.status === 204 || !res.body) throw new Error(String(res.status));
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let acc = "";
@@ -117,8 +108,18 @@ export function RoastBot({ context }: { context?: string | undefined }) {
           return copy;
         });
       }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "something broke.");
+    } catch {
+      // No model behind the endpoint, out of budget, or offline: GLITCH answers
+      // from its own head, typed out at the same pace so it still feels alive.
+      const used = messages.filter((m) => m.role === "assistant").map((m) => m.content);
+      const line = localRoast(trimmed, used, count, LIMIT);
+      const words = line.split(" ");
+      // A reply that broke off half way is replaced, not answered twice.
+      setMessages([...withUser, { role: "assistant", content: "" }]);
+      for (let i = 1; i <= words.length; i++) {
+        await new Promise((done) => window.setTimeout(done, 38));
+        setMessages([...withUser, { role: "assistant", content: words.slice(0, i).join(" ") }]);
+      }
     } finally {
       setStreaming(false);
       if (count >= LIMIT) setGraduated(true);
@@ -168,8 +169,6 @@ export function RoastBot({ context }: { context?: string | undefined }) {
             <Loader2 className="h-3.5 w-3.5 animate-spin text-accent" /> {thinking}
           </div>
         )}
-
-        {error && <p className="font-mono text-xs text-destructive">{error}</p>}
 
         {graduated && (
           <div className="animate-scale-in rounded-md border border-accent/40 bg-accent/10 p-4">

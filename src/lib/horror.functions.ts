@@ -1,22 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
-import { createClient } from "@supabase/supabase-js";
-import type { Database } from "@/integrations/supabase/types";
+import { publicClient } from "@/lib/supabase-public";
 import type { StoryStat } from "@/lib/horror/types";
 
 export const getStoryStats = createServerFn({ method: "GET" }).handler(async () => {
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-  const supabase = createClient<Database>(process.env["SUPABASE_URL"]!, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
-    global: {
-      fetch: (input, init) => {
-        const h = new Headers(init?.headers);
-        if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`)
-          h.delete("Authorization");
-        h.set("apikey", key);
-        return fetch(input, { ...init, headers: h });
-      },
-    },
-  });
+  const supabase = publicClient();
 
   const { data, error } = await supabase
     .from("horror_runs")
@@ -66,8 +53,9 @@ export const recordRun = createServerFn({ method: "POST" })
       .map((c) => String(c).slice(0, 60));
     const duration = Math.max(0, Math.min(7200, Math.floor(Number(data.durationSeconds) || 0)));
 
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("horror_runs").insert({
+    // Row-level security allows public inserts here, so saving does not depend
+    // on the host having the service-role key.
+    const { error } = await publicClient().from("horror_runs").insert({
       story: data.story,
       ending: data.ending,
       outcome: data.outcome,

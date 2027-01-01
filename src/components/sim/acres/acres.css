@@ -1,0 +1,160 @@
+/* Sunny Acres: labels pinned to the 3D farm, and the few HUD pieces Tailwind
+   cannot say. The labels are created by world.ts, outside React. */
+
+.sa-root {
+  --sa-ink: #33402b;
+  --sa-paper: #fffaf0;
+  --sa-gold: #ffc93c;
+}
+/* The site sets its own face on headings; the farm keeps one throughout. */
+.sa-root :is(h1, h2) {
+  font-family: inherit;
+}
+.sa-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.sa-label[hidden] {
+  display: none;
+}
+.sa-label > * {
+  transform: translate(-50%, -100%);
+}
+.sa-sign {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 4px 11px 4px 8px;
+  background: var(--sa-paper);
+  color: var(--sa-ink);
+  font-size: 13px;
+  line-height: 1.2;
+  box-shadow: 0 2px 0 rgba(51, 64, 43, 0.22);
+}
+.sa-sign b,
+.sa-orders b {
+  font-weight: 600;
+}
+.sa-sign i {
+  font-style: normal;
+  font-weight: 600;
+  color: #2f86c4;
+}
+.sa-orders {
+  display: grid;
+  gap: 5px;
+}
+.sa-orders p {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  border-radius: 12px;
+  padding: 6px 10px;
+  background: var(--sa-paper);
+  color: var(--sa-ink);
+  font-size: 13px;
+  line-height: 1.25;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(51, 64, 43, 0.22);
+}
+.sa-orders p.late {
+  background: #ffe1d6;
+}
+.sa-orders p.fair {
+  background: #fff0bd;
+}
+.sa-orders em {
+  font-style: normal;
+  font-weight: 700;
+  color: #96690a;
+}
+.sa-orders span {
+  grid-column: 1 / -1;
+  font-weight: 500;
+}
+.sa-orders span.ok {
+  color: #2f7d32;
+  font-weight: 700;
+}
+.sa-float {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 19px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow:
+    0 2px 0 rgba(51, 64, 43, 0.55),
+    0 0 8px rgba(51, 64, 43, 0.45);
+  animation: sa-float 0.9s ease-out forwards;
+}
+.sa-float.gold {
+  color: #ffe07a;
+}
+.sa-float.bad {
+  color: #ffd0c4;
+  font-size: 16px;
+}
+@keyframes sa-float {
+  from {
+    opacity: 0;
+    margin-top: 8px;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    margin-top: -46px;
+  }
+}
+.sa-stick {
+  position: absolute;
+  left: -56px;
+  top: -56px;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.55);
+  background: rgba(51, 64, 43, 0.16);
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.sa-stick[data-on] {
+  opacity: 1;
+}
+.sa-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  margin: -24px;
+  border-radius: 50%;
+  background: var(--sa-paper);
+  box-shadow: 0 3px 0 rgba(51, 64, 43, 0.3);
+}
+.sa-card {
+  background: var(--sa-paper);
+  color: var(--sa-ink);
+  box-shadow: 0 3px 0 rgba(51, 64, 43, 0.22);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sa-float {
+    animation-duration: 0.9s;
+    animation-name: sa-fade;
+  }
+  @keyframes sa-fade {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}

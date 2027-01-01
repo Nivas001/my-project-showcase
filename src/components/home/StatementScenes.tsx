@@ -17,9 +17,9 @@ export type SceneId = "deploy" | "model" | "devices";
 /** 01 — three products going from repo to live URL. */
 function DeployScene() {
   const products = [
-    { name: "anibakes.app", tone: "hog-red", delay: "0s" },
+    { name: "estateulagam.com", tone: "hog-red", delay: "0s" },
     { name: "aarrkkaa.com", tone: "hog-yellow", delay: "-2s" },
-    { name: "velocitybox.app", tone: "hog-green", delay: "-4s" },
+    { name: "throughvacations.com", tone: "hog-green", delay: "-4s" },
   ];
 
   return (
@@ -57,7 +57,7 @@ function DeployScene() {
               className="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-border/70"
               style={{ background: `color-mix(in oklab, var(--${product.tone}) 22%, transparent)` }}
             >
-              <TechGlyph id={i === 2 ? "cloudflare" : "vercel"} className="h-4 w-4" />
+              <TechGlyph id="cloudflare" className="h-4 w-4" />
             </span>
 
             <span className="min-w-0 flex-1">

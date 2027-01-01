@@ -11,7 +11,8 @@ import { ArrowUpRight } from "lucide-react";
 import { Eyebrow, RiseWords } from "./fx";
 
 type Build = {
-  to: "/fun" | "/horror" | "/apps" | "/wall" | "/how-to-be-smarter-than-an-ai" | "/genz";
+  to:
+    "/fun" | "/stories" | "/horror" | "/apps" | "/wall" | "/how-to-be-smarter-than-an-ai" | "/genz";
   title: string;
   body: string;
   meta: string;
@@ -22,8 +23,8 @@ const BUILDS: Build[] = [
   {
     to: "/fun",
     title: "The Arcade",
-    body: "Seven browser games with synthesised sound and a public leaderboard.",
-    meta: "7 games · Web Audio · Supabase",
+    body: "Nine quick games with a public leaderboard, a 3D farm and a startup tycoon.",
+    meta: "11 games · 3D · public scores",
     preview: ArcadePreview,
   },
   {

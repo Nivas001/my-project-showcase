@@ -2,6 +2,34 @@ import type { GameId } from "@/lib/games";
 
 /** Tiered roasts. Lower is better only for reaction-time. */
 const ROASTS: Record<GameId, { bad: string[]; mid: string[]; good: string[] }> = {
+  "merge-day": {
+    bad: [
+      "{s} points. Your branch is 400 commits behind and so are you.",
+      "{s}. You merged nothing but disappointment.",
+    ],
+    mid: [
+      "{s} points. Approved, with comments. Many comments.",
+      "{s}. It merges. Nobody asks how.",
+    ],
+    good: [
+      "{s} points. No conflicts. Who ARE you?",
+      "{s}?! Ship the unicorn and stop showing off.",
+    ],
+  },
+  hotfix: {
+    bad: [
+      "{s} points. Production would like a word. Production is on fire.",
+      "{s}. The ball had one job. So did you.",
+    ],
+    mid: [
+      "{s} points. Patched, not fixed. Classic.",
+      "{s}. Status page says 'degraded'. Accurate.",
+    ],
+    good: [
+      "{s} points. Zero downtime. Infuriating.",
+      "{s}?! The errors are filing a complaint about you.",
+    ],
+  },
   "full-stack": {
     bad: [
       "{s} floors. You shipped a database and called it a product.",
@@ -104,6 +132,8 @@ const ROASTS: Record<GameId, { bad: string[]; mid: string[]; good: string[] }> =
 };
 
 const THRESHOLDS: Record<GameId, { good: number; mid: number; lowerIsBetter?: boolean }> = {
+  "merge-day": { good: 9000, mid: 2500 },
+  hotfix: { good: 1800, mid: 600 },
   "full-stack": { good: 26, mid: 12 },
   "bug-hunt": { good: 45, mid: 20 },
   "deploy-dash": { good: 900, mid: 350 },

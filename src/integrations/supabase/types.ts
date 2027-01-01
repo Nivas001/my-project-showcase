@@ -382,6 +382,14 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      admin_list_notes: {
+        Args: Record<PropertyKey, never>;
+        Returns: Database["public"]["Tables"]["notes"]["Row"][];
+      };
+      admin_list_paintings: {
+        Args: Record<PropertyKey, never>;
+        Returns: Database["public"]["Tables"]["paintings"]["Row"][];
+      };
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"];

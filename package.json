@@ -9,7 +9,10 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "docs": "node scripts/build-docs.mjs",
+    "test:acres": "node scripts/test-acres.mjs",
+    "test:tales": "node scripts/test-tales.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

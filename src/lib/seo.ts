@@ -25,7 +25,7 @@ export const personSchema = {
     "Full-stack developer in Pondicherry, India, building websites and mobile apps with React, TanStack Start, Flutter and Supabase. Applied NLP researcher.",
   email: `mailto:${site.email}`,
   telephone: site.phone,
-  sameAs: [site.github, site.linkedin],
+  sameAs: [site.github, site.linkedin, site.instagram],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Puducherry",

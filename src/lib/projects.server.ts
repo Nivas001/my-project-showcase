@@ -1,7 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { CASE_STUDY_DOCS, LOST_FILES } from "@/content/project-docs";
 import { PROJECT_MEDIA } from "@/content/project-media";
-import { STATIC_PROJECTS } from "@/content/static-projects";
+import { PROJECT_UPDATES, STATIC_PROJECTS } from "@/content/static-projects";
 import {
   normaliseDecisions,
   normaliseDownloads,
@@ -56,17 +57,46 @@ export async function selectAllProjects(
   return withStaticProjects((legacy.data ?? []) as unknown as Project[]);
 }
 
+/** `base` plus whatever in `extra` it does not already have, ignoring case. */
+function mergeUnique(base: string[] | null | undefined, extra: string[] | undefined): string[] {
+  const result = [...(base ?? [])];
+  if (!extra?.length) return result;
+  const seen = new Set(result.map((v) => v.toLowerCase()));
+  for (const item of extra) {
+    if (!seen.has(item.toLowerCase())) {
+      result.push(item);
+      seen.add(item.toLowerCase());
+    }
+  }
+  return result;
+}
+
 /**
  * Add the code-defined projects (content/static-projects.ts) that have no row
  * yet. A row with the same slug always wins, so saving one of them from the
  * admin hands it over to the database. The sort is stable: on equal
  * sort_order, database rows keep their place ahead of the code-defined ones.
+ * PROJECT_UPDATES is laid over the database rows on the way through.
  */
 function withStaticProjects(rows: Project[]): Project[] {
-  const taken = new Set(rows.map((row) => row.slug));
+  const enriched = rows.map((row) => {
+    const patch = PROJECT_UPDATES[row.slug];
+    if (!patch) return row;
+    return {
+      ...row,
+      // null is a real value here: it takes a dead link off the page.
+      live_url: patch.live_url === undefined ? row.live_url : patch.live_url,
+      category: patch.category ?? row.category,
+      period: patch.period ?? row.period,
+      summary: patch.summary ?? row.summary,
+      tech: mergeUnique(row.tech, patch.extraTech),
+      highlights: mergeUnique(row.highlights, patch.extraHighlights),
+    };
+  });
+  const taken = new Set(enriched.map((row) => row.slug));
   const extra = STATIC_PROJECTS.filter((project) => !taken.has(project.slug));
-  if (extra.length === 0) return rows;
-  return [...rows, ...extra].sort((a, b) => a.sort_order - b.sort_order);
+  if (extra.length === 0) return enriched;
+  return [...enriched, ...extra].sort((a, b) => a.sort_order - b.sort_order);
 }
 
 /**
@@ -95,6 +125,8 @@ export async function signScreenshots(rows: Project[]): Promise<SignedProject[]>
     return `/api/public/project-file/${encodeURIComponent(row.slug)}/${kind}/${kind === "slides" ? "deck" : "documentation"}.${ext}`;
   };
 
+  const isStored = (path: string | null): path is string => !!path && !LOST_FILES.has(path);
+
   return rows.map((row) => {
     // Curated media (see content/project-media.ts) wins for the projects it
     // covers. Only the display URLs change: the *_paths the admin editor saves
@@ -114,8 +146,13 @@ export async function signScreenshots(rows: Project[]): Promise<SignedProject[]>
       decisions: normaliseDecisions(row.decisions),
       // Served through a proxy so the file renders inline; ext lets the viewer
       // pick a PDF reader or a slide-deck embed.
-      doc_signed_url: row.doc_path ? proxy(row, "doc", row.doc_path) : null,
-      slides_signed_url: row.slides_path ? proxy(row, "slides", row.slides_path) : null,
+      // A project without an uploaded document gets its generated case study.
+      doc_signed_url: isStored(row.doc_path)
+        ? proxy(row, "doc", row.doc_path)
+        : CASE_STUDY_DOCS.has(row.slug)
+          ? `/docs/${row.slug}.pdf`
+          : null,
+      slides_signed_url: isStored(row.slides_path) ? proxy(row, "slides", row.slides_path) : null,
     };
   });
 }

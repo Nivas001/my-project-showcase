@@ -65,8 +65,8 @@ export function ActWipe() {
               The work<span className="text-hog-red">.</span>
             </h2>
             <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
-              Six projects, three of them live. Here's what each one actually does and what it took
-              to build.
+              Nineteen projects, five of them live. Here's what each one actually does and what it
+              took to build.
             </p>
           </motion.div>
 
@@ -95,8 +95,8 @@ function StaticTurn() {
           The work<span className="text-hog-red">.</span>
         </h2>
         <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
-          Six projects, three of them live. Here's what each one actually does and what it took to
-          build.
+          Nineteen projects, five of them live. Here's what each one actually does and what it took
+          to build.
         </p>
       </div>
     </section>

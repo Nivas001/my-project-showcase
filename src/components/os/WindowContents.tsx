@@ -7,6 +7,7 @@ import {
   Folder,
   Github,
   Globe,
+  Instagram,
   Linkedin,
   Mail,
   MapPin,
@@ -365,6 +366,7 @@ export function ContactWindow() {
     { icon: Phone, label: site.phone, href: `tel:${site.phone}` },
     { icon: Github, label: "GitHub", href: site.github, external: true },
     { icon: Linkedin, label: "LinkedIn", href: site.linkedin, external: true },
+    { icon: Instagram, label: "Instagram", href: site.instagram, external: true },
   ];
 
   return (

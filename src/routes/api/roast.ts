@@ -33,7 +33,9 @@ export const Route = createFileRoute("/api/roast")({
     handlers: {
       POST: async ({ request }) => {
         const key = process.env["LOVABLE_API_KEY"];
-        if (!key) return new Response("Missing AI key", { status: 500 });
+        // No model configured. Not an error: the page has its own lines ready
+        // (lib/roast-brain.ts), so this only says "you do it".
+        if (!key) return new Response(null, { status: 204 });
 
         const body = (await request.json()) as { messages?: Msg[] };
         const history = Array.isArray(body.messages) ? body.messages.slice(-12) : [];

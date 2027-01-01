@@ -105,10 +105,10 @@ function ProjectsPage() {
         lede={
           <>
             A property platform, a weekly magazine, commerce, business and travel sites, an AI job
-            tracker, a desktop voice assistant, reverse-engineered headphone controls, my own KDE
-            widgets, mobile apps and one research model — each one{" "}
+            tracker, a desktop voice assistant, reverse-engineered headphone controls, animated
+            scooter dashboards, mobile apps and one research model — each one{" "}
             <Marked kind="underline" tone="hog-red" delay={600}>
-              designed, built and deployed by me
+              designed and built by me
             </Marked>
             . Open any project for the full breakdown.
           </>

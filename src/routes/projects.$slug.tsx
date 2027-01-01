@@ -26,7 +26,9 @@ import { MissMinutesEntrance } from "@/components/projects/miss-minutes/Entrance
 import { MissMinutesCompanion } from "@/components/projects/miss-minutes/Companion";
 import { MissMinutesDemo } from "@/components/projects/miss-minutes/Demo";
 import { AssistantDetails, HowSheWorks } from "@/components/projects/miss-minutes/Sections";
+import { PROJECT_LOOKS } from "@/content/project-looks";
 import { PROJECT_FLOWS } from "@/content/static-projects";
+import { ProjectLook } from "@/components/projects/ProjectLook";
 import { Shot } from "@/components/Shot";
 import { ProjectPoster } from "@/components/ProjectPoster";
 import {
@@ -99,7 +101,18 @@ export const Route = createFileRoute("/projects/$slug")({
           isPartOf: { "@id": WEBSITE_ID },
         }),
       ],
-      links: [canonical(path)],
+      links: [
+        canonical(path),
+        // The type specimens in “Look and feel” need the project's own faces.
+        ...(PROJECT_LOOKS[project.slug]?.fonts
+          ? [
+              {
+                rel: "stylesheet",
+                href: `https://fonts.googleapis.com/css2?family=${PROJECT_LOOKS[project.slug]!.fonts}&display=swap`,
+              },
+            ]
+          : []),
+      ],
     };
   },
   notFoundComponent: ProjectMissing,
@@ -300,6 +313,7 @@ function ProjectDetail() {
     if (PROJECT_FLOWS[project.slug]) add("how", "How it works");
     if (project.highlights.length > 0) add("features", "What it does");
     if (project.decisions.length > 0) add("decisions", "Calls I made");
+    if (PROJECT_LOOKS[project.slug]) add("look", "Look and feel");
     if (project.screenshots.length > 0) add("screens", "Screens");
     if (project.designs.length > 0) add("designs", "Design pages");
     if (docUrl) add("docs", "Documentation");
@@ -653,6 +667,12 @@ function ProjectDetail() {
                 </Block>
               ) : null}
 
+              {PROJECT_LOOKS[project.slug] && chapterFor("look") ? (
+                <Block id="look" index={chapterFor("look")!.index} label="Look and feel">
+                  <ProjectLook look={PROJECT_LOOKS[project.slug]!} />
+                </Block>
+              ) : null}
+
               {project.screenshots.length > 0 && chapterFor("screens") ? (
                 <Block id="screens" index={chapterFor("screens")!.index} label="Screens">
                   <ScreenshotCarousel images={project.screenshots} title={project.title} />
@@ -706,7 +726,11 @@ function ProjectDetail() {
                         ? project.category === "Research"
                           ? "Published demo"
                           : "In production"
-                        : "Not deployed",
+                        : // Phone and desktop apps run where they are installed, so
+                          // "not deployed" would say the wrong thing about them.
+                          ["Mobile", "Desktop"].includes(project.category)
+                          ? ""
+                          : "Not deployed",
                     ],
                   ]
                     .filter(([, value]) => Boolean(value))

@@ -14,6 +14,7 @@ export const site = {
   phone: "+91 7448724920",
   github: "https://github.com/Nivas001",
   linkedin: "https://www.linkedin.com/in/srinivas-m-734631259",
+  instagram: "https://www.instagram.com/nivas_sri_001",
   videoResumeUrl:
     "https://drive.google.com/file/d/1U5qK7ywjGuswO9rOsc5f5an4AIRFWibx/view?usp=sharing",
   /* Served from public/. The previous value was a Lovable-only asset path
@@ -26,7 +27,7 @@ export const site = {
 
   /** Two or three sentences. Used on the homepage and /about. */
   summary:
-    "I ship production software. Six products are live right now — a cross-border property platform reviewing listings across 18 markets, a weekly magazine publishing in Canada, an artisanal commerce platform with slot scheduling and payments, an industrial supply storefront, a builder's website with a scroll-driven 3D story, and a streaming client — all built and deployed solo. Alongside that I wrote a research-grade Tamil summarisation model that preserves named entities, and put it on Hugging Face where anyone can run it.",
+    "I ship production software. Five products are live right now — a cross-border property platform reviewing listings across 18 markets, a weekly magazine publishing in Canada, a travel agency's website and operations desk, an industrial supply storefront, and a streaming client — all built and deployed solo. Off the web, I design animated dashboards for my own electric scooter and the phone app that goes with them. Alongside that I wrote a research-grade Tamil summarisation model that preserves named entities, and put it on Hugging Face where anyone can run it.",
 
   /** The longer version, for /about. */
   bio: [
@@ -124,9 +125,9 @@ export const aboutDrafts = [
     label: "Just the facts",
     stamp: "final",
     lines: [
-      { text: "Web:     React 19 · TanStack Start · SSR", note: null },
-      { text: "Mobile:  Flutter · Dart · Firebase", note: null },
-      { text: "Data:    PostgreSQL · Supabase · Prisma", note: null },
+      { text: "Web:     Next.js 16 · React 19 · TanStack Start", note: null },
+      { text: "Mobile:  Flutter · React Native (Expo) · Firebase", note: null },
+      { text: "Data:    PostgreSQL · Supabase · Stripe · Drizzle", note: null },
       { text: "ML:      Python · mT5 + PEFT · spaCy", note: "the research half" },
       { text: "Ship:    Vercel · Cloudflare · GitHub CI", note: null },
     ],
@@ -162,7 +163,7 @@ export const statements = [
     kicker: "What I do",
     line: ["I build things", "that ship."],
     body: "Not prototypes. Five products are in production with real users, real payments and real uptime. I own them end to end — schema to deploy.",
-    note: "all three are live right now",
+    note: "all five are live right now",
     accent: "hog-red",
     scene: "deploy",
     evidence: [
@@ -212,7 +213,7 @@ export const pillars = [
     items: [
       "TanStack Start (SSR)",
       "React 19 + TypeScript",
-      "Razorpay checkout",
+      "Stripe & Razorpay checkout",
       "Cloudflare / Vercel",
     ],
   },
@@ -235,7 +236,12 @@ export const pillars = [
     title: "Native when it has to be",
     body: "Flutter apps with real backends behind them — auth, live data sync, and a release pipeline that actually gets to a store build.",
     accent: "hog-yellow",
-    items: ["Flutter + Dart", "Firebase / Firestore", "Offline-first sync", "Play Store releases"],
+    items: [
+      "Flutter + React Native (Expo)",
+      "Firebase / Firestore",
+      "Offline-first sync",
+      "Play Store releases",
+    ],
   },
   {
     id: "operate",
@@ -269,6 +275,62 @@ export const principles = [
 
 /** Milestones, newest first. `slug` links to a project; null links to /about. */
 export const changelog = [
+  {
+    date: "Dec 2026",
+    tag: "Building",
+    accent: "hog-green",
+    title: "Mahout, a phone app for my scooter",
+    body: "Live battery and range over home Wi-Fi, a ride journal, all 14 cell voltages, and one-tap unlock through the dashboard. It wears the same theme as the scooter. Flutter.",
+    slug: "mahout",
+  },
+  {
+    date: "Dec 2026",
+    tag: "Shipped",
+    accent: "hog-blue",
+    title: "S1 Dash reaches seventeen animated layouts",
+    body: "A tiger that holds your speed in its jaws, a koi that becomes a dragon, Indian truck art, a pinball table: full riding screens for the Ola S1, drawn in Flutter on top of the open-source OpenDash.",
+    slug: "s1-dash",
+  },
+  {
+    date: "Dec 2026",
+    tag: "Shipped",
+    accent: "hog-red",
+    title: "Through Vacations goes live",
+    body: "From a preview to the agency's real site at throughvacations.com: live seat counts, traveller accounts, and a desk that turns a quotation into a booking and a voucher. Next.js 16 on Cloudflare Workers.",
+    slug: "through-vacations",
+  },
+  {
+    date: "Dec 2026",
+    tag: "Updated",
+    accent: "hog-yellow",
+    title: "AARRKKAA gets an animated redesign",
+    body: "Part search, a quote list that sends several products as one enquiry, a seal selector, animated explainers, and pages served from Cloudflare's edge cache.",
+    slug: "aarrkkaa-international",
+  },
+  {
+    date: "Dec 2026",
+    tag: "Updated",
+    accent: "hog-purple",
+    title: "Estate Ulagam moves to estateulagam.com",
+    body: "Now on Cloudflare Workers, with Stripe payments for listing plans, refunds when a listing is rejected, PDF invoices and receipts, consent-first analytics and an Expo app for Android and iOS.",
+    slug: "estate-ulagam",
+  },
+  {
+    date: "Dec 2026",
+    tag: "Building",
+    accent: "hog-green",
+    title: "NutriStride, a diet and fitness app for Indian kitchens",
+    body: "GPS workouts, Health Connect steps, an offline database of Indian staples in katoris and ladles, and a warning when a diet cuts too deep. Flutter, offline first.",
+    slug: "nutristride",
+  },
+  {
+    date: "Nov 2026",
+    tag: "Shipped",
+    accent: "hog-red",
+    title: "Trio, one window for Claude, Codex and Gemini",
+    body: "An Electron app that drives each company's own command-line tool, so there are no API keys. Ask one or all three, compare the answers, and review the changes before keeping them.",
+    slug: "trio",
+  },
   {
     date: "Oct 2026",
     tag: "Building",
@@ -388,42 +450,63 @@ export const changelog = [
 /* -------------------------------------------------------------------------- */
 
 export const skills = [
-  { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "Dart", "Java", "SQL", "C"] },
+  {
+    group: "Languages",
+    items: ["TypeScript", "JavaScript", "Python", "Dart", "SQL", "Java", "C", "QML"],
+  },
   {
     group: "Frameworks & Libraries",
     items: [
       "React 19",
+      "Next.js 16",
       "TanStack Start",
       "Flutter",
+      "React Native (Expo)",
+      "Electron",
+      "Tailwind CSS",
+      "shadcn/ui",
       "Node.js",
       "Express",
+      "Three.js",
+      "Riverpod",
       "TensorFlow",
       "spaCy",
       "NLTK",
     ],
   },
   {
-    group: "Data & Infrastructure",
+    group: "Data, Payments & Cloud",
     items: [
+      "Stripe",
+      "Razorpay",
       "PostgreSQL",
-      "Supabase",
-      "Appwrite",
-      "Firebase",
-      "Prisma",
+      "Supabase (RLS)",
       "Cloudflare Workers",
+      "Cloudflare D1 & R2",
+      "Drizzle ORM",
+      "Prisma",
+      "Better Auth",
+      "Clerk",
+      "Firebase",
+      "Appwrite",
+      "Drift SQLite",
+      "PostHog",
       "Vercel",
+      "Netlify",
+      "Playwright",
     ],
   },
   {
-    group: "Concepts",
+    group: "AI, Mobile & Systems",
     items: [
-      "NLP",
-      "Named entity recognition",
-      "Deep learning",
-      "REST APIs",
-      "SSR",
-      "DBMS",
-      "Data structures",
+      "Gemini API & Live",
+      "Hugging Face / mT5 + PEFT",
+      "NLP & NER",
+      "MapLibre & Health Connect",
+      "Reverse Engineering (JADX / Unicorn)",
+      "KDE Plasma / D-Bus",
+      "SSR & Edge Caching",
+      "REST APIs & Webhooks",
     ],
   },
 ];
@@ -475,28 +558,32 @@ export const certifications = [
 export const shippingNow = [
   "Estate Ulagam",
   "Vaaram Magazine",
-  "Ani Bakes",
   "AARRKKAA",
+  "Through Vacations",
   "Velocity",
 ];
 
 /** The tech ticker under the hero. */
 export const tickerItems = [
   "React 19",
+  "Next.js 16",
   "TanStack Start",
-  "Next.js",
   "TypeScript",
-  "Python",
+  "Stripe",
+  "Razorpay",
   "Flutter",
+  "React Native (Expo)",
   "PostgreSQL",
   "Supabase",
-  "Node.js",
-  "TensorFlow",
+  "Cloudflare Workers",
+  "Drizzle ORM",
   "Prisma",
-  "Appwrite",
-  "spaCy",
-  "Razorpay",
-  "Cloudflare",
+  "Better Auth",
+  "Clerk",
+  "Gemini API",
+  "PostHog",
+  "Python",
+  "Electron",
   "Hugging Face",
 ];
 

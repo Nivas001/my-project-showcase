@@ -33,12 +33,13 @@ export const STATIC_PROJECTS: Project[] = [
     id: `${STATIC_ID_PREFIX}suganniya-construction`,
     slug: "suganniya-construction",
     title: "Suganniya Construction - Builder Website",
-    category: "Live",
+    category: "Web",
     period: "Oct 2026",
     role: "Sole Full-Stack Developer & Designer",
     featured: true,
     sort_order: 4,
-    live_url: "https://suganniya-construction-nivas01.vercel.app",
+    // The Vercel deployment is disabled (HTTP 402). Put the URL back when it is hosted again.
+    live_url: null,
     github_url: "https://github.com/Nivas001/suganniya-construction",
     github_visibility: "private",
     summary:
@@ -369,33 +370,33 @@ export const STATIC_PROJECTS: Project[] = [
     ...base,
     id: `${STATIC_ID_PREFIX}through-vacations`,
     slug: "through-vacations",
-    title: "Through Vacations - Travel Agency Website",
-    category: "Web",
+    title: "Through Vacations - Travel Agency Platform",
+    category: "Live",
     period: "Oct 2026 — ongoing",
     role: "Sole Full-Stack Developer & Designer",
-    featured: false,
-    sort_order: 5,
-    live_url: null,
+    featured: true,
+    sort_order: 2,
+    live_url: "https://throughvacations.com",
     github_url: "https://github.com/Nivas001/through-vacations",
     github_visibility: "public",
     summary:
-      "A website for a Pondicherry travel agency that sells by feel, not by price grid: a hero of postcards you can drag and throw aside, destinations laid out as a departure board, a trip shaper that tells you how much effort a plan asks of you, a couples section, a journal, and a travel desk for bookings and quote requests.",
+      "The website and operations desk for a Puducherry travel agency. Travellers filter holidays, shape a trip on a map, hold seats on group departures and follow their booking; the team runs quotations, vouchers, bookings and content from a protected travel desk.",
     description: [
-      "Through Vacations plans holidays across India and abroad from Pondicherry, and until now it lived on Instagram. The brief was to turn that feed into a site people can actually plan from, without inventing anything the agency had not said: no made-up testimonials, ratings or service promises. Every rule came from a written study of their Instagram before any page was designed.",
-      "There are seventeen trips, from Kashmir, Ladakh and the Andamans to Thailand, Bali, Dubai and the Maldives. Each has a day-by-day itinerary with a pace filter, the gateway airport, flight time and paperwork, a couples version of the plan, and a reserve form that asks for dates and travellers. Booking never takes payment: it sends a request, and a planner confirms availability and sends a quote, which is how the agency already works on WhatsApp.",
-      "The interactive parts carry the brand. The home hero is a fanned stack of postcards with pointer capture, so a card can be dragged, thrown past a threshold or tapped to open its trip. Destinations are a departure-board table with airport codes and best months. The trip shaper takes a place, a month and a number of days, and scores how hard the plan is (travel time, hotel changes, season) without quoting a single price. The couples page has a honeymoon quiz, and every trip can be saved to a wishlist.",
-      "How it works: Next.js 16 on the App Router with Cache Components, React 19, Tailwind CSS 4 and shadcn on Base UI, with React Hook Form and Zod on every form. All content goes through one data layer (lib/data), which today reads typed mock data and keeps bookings and enquiries in the browser, so the switch to Supabase replaces that layer and nothing else. Photos come from Unsplash and Wikimedia Commons through a script that resizes them to WebP and records each attribution for the credits page.",
-      "Status: the site is a working preview. The admin travel desk runs in demo mode, itineraries and stories are written as indicative until the agency confirms them, and Supabase with sign-in for the admin is the next step.",
+      "Through Vacations plans holidays across India and abroad from Puducherry, and until this project it lived on Instagram. What began as a postcard-style preview is now the agency's live site at throughvacations.com, with real accounts, real seat counts and the desk the team works from.",
+      "The public side has a holiday catalogue filtered by destination, style, duration and month; itineraries with day plans, package tiers, inclusions and maps; group departures with live seat availability; a Trip Shaper that starts from your departure airport; a journal, travel services and a world clock. My Trip follows a request from enquiry to confirmation, and guests can look one up with a reference.",
+      "The travel desk covers the agency's working day: enquiries with follow-ups, customers and their trips, bookings and seat holds, and a quotation builder for tours, hotels, transport, flights, trains and activities that produces branded PDFs. An accepted quotation becomes a booking, then a voucher. Staff roles decide who sees what, and changes are kept in a history.",
+      "How it works: Next.js 16 and React 19 run on Cloudflare Workers through OpenNext. Pages prerender from a bundled catalogue, and published edits from D1 are merged over it by slug at runtime. Better Auth keeps sessions in D1 through Drizzle, with Google sign-in and one-time email codes. Availability is a D1 view over capacity, offline bookings and active holds, and database constraints stop a seat being sold twice. A scheduled Worker clears expired holds.",
+      "No payment is taken online. The team confirms the price and records the payment, which is how the agency already sells.",
     ].join("\n\n"),
     highlights: [
-      "Draggable postcard-stack hero: drag, throw past a threshold or tap to open a trip",
-      "17 trips with day-by-day itineraries, pace filter, gateway, flight time and paperwork",
-      "Destinations as a departure board with airport codes, best months and trip counts",
-      "Trip shaper that scores effort, season and hotel changes, with no prices",
-      "Couples section with a honeymoon quiz; wishlist hearts on every trip",
-      "Reserve-request booking and WhatsApp hand-off: no payment, a planner sends the quote",
-      "Travel desk admin: overview, bookings by stage, quote requests, packages and settings",
-      "One data layer over typed mock data, ready to swap for Supabase; photo credits generated by script",
+      "Holiday catalogue filtered by destination, style, duration and month, with day-by-day itineraries and maps",
+      "Group departures with live seat counts: travellers hold seats, and expired holds are released on a schedule",
+      "Trip Shaper: pick a departure airport on a map, then dates, travellers and pace",
+      "My Trip: follow a request, review the plan and message the team, as a member or a guest",
+      "Quotation builder for tours, hotels, transport, flights, trains and activities, with branded PDFs",
+      "Quotation to booking to voucher in one flow, with a private page where the customer accepts",
+      "Staff roles, team page and a history of changes in the travel desk",
+      "Google sign-in and one-time email codes through Better Auth, stored in Cloudflare D1",
     ],
     tech: [
       "Next.js 16",
@@ -403,40 +404,44 @@ export const STATIC_PROJECTS: Project[] = [
       "TypeScript",
       "Tailwind CSS 4",
       "shadcn/ui",
-      "Base UI",
-      "Motion",
-      "React Hook Form",
+      "Cloudflare Workers",
+      "OpenNext",
+      "Cloudflare D1",
+      "Drizzle ORM",
+      "Better Auth",
+      "Resend",
       "Zod",
-      "Python",
-      "Vercel",
+      "React PDF",
+      "Motion",
+      "Leaflet",
+      "Three.js",
     ],
     decisions: [
       {
         problem:
           "A travel agency's real quote depends on dates, hotels and availability, so a fixed online price is usually wrong.",
         options: ["Cart and online payment", "A price table per trip"],
-        chose: "A reserve request with dates and travellers, then a custom quote from a planner",
+        chose: "A request with dates and travellers, then a custom quotation from the team",
         because:
-          "It matches how the agency already sells on WhatsApp, and the site never promises a price it cannot honour. The trip shaper answers “is this too much for five days?” instead of “how much?”.",
+          "It matches how the agency already sells, and the site never promises a price it cannot honour.",
         cost: "No instant booking, and every request needs a person to answer it.",
       },
       {
-        problem: "The content source was an Instagram feed that cannot be read automatically.",
-        options: ["Write marketing copy freely", "Wait for the agency to send everything"],
-        chose:
-          "A written content study first, with rules: no invented reviews, ratings or promises",
+        problem: "Two people can try to hold the last seat on a group trip at the same moment.",
+        options: ["Check the count in application code", "Let staff fix double bookings by hand"],
+        chose: "Work out availability in a D1 view and enforce capacity with database constraints",
         because:
-          "Itineraries and stories are built from what the feed shows plus general destination knowledge, and each one is flagged as indicative, so nothing on the site claims more than the agency does.",
-        cost: "Details stay provisional until the agency confirms them, and the About page still has empty slots.",
+          "The database is the one place both requests have to pass through, so the second one fails cleanly instead of overselling.",
+        cost: "The rules live in SQL migrations, which are slower to change than code.",
       },
       {
         problem:
-          "The database account was not ready, but the site and the admin had to be built now.",
-        options: ["Hard-code data inside components", "Wait for the backend"],
-        chose: "One typed data layer (lib/data) over mock data, with bookings kept in the browser",
+          "Trip pages have to load fast and be indexable, but the team edits them at any time.",
+        options: ["Render every page from the database", "Rebuild the site on each edit"],
+        chose: "Prerender from a bundled catalogue and merge published edits over it at runtime",
         because:
-          "Every page and the admin already read through the layer that Supabase will replace, so the backend swap touches one folder.",
-        cost: "Until then, admin changes live in one browser only, and the admin is not yet behind a sign-in.",
+          "Pages stay fast and still work if the database is slow, and an edit appears without a deploy.",
+        cost: "Two sources for one trip, so the merge by slug has to be exact.",
       },
     ],
   },
@@ -518,7 +523,341 @@ export const STATIC_PROJECTS: Project[] = [
       },
     ],
   },
+  {
+    ...base,
+    id: `${STATIC_ID_PREFIX}s1-dash`,
+    slug: "s1-dash",
+    title: "S1 Dash - Animated Dashboards for an Electric Scooter",
+    category: "Mobile",
+    period: "Nov 2026 — ongoing",
+    role: "Developer & designer of the layouts (fork of OpenDash)",
+    featured: true,
+    sort_order: 4,
+    live_url: null,
+    github_url: "https://github.com/Nivas001/s1-dash",
+    github_visibility: "public",
+    summary:
+      "Seventeen full-screen animated dashboards for the Ola S1 electric scooter: a tiger that holds your speed in its jaws, a koi that becomes a dragon, Indian truck art, a pinball table. Built in Flutter on top of the open-source OpenDash, and ridden on my own S1 Pro.",
+    description: [
+      "Ola S1 scooters have a touchscreen that runs Android. S1 Dash is an app that takes the place of the stock dashboard on that screen. It is a fork of OpenDash by Abhijith Vijayan, and OpenDash does the hard part: talking to the scooter, the lock and safety screens, charging, settings and diagnostics. My work is the layer on top.",
+      "That layer is a set of complete riding screens. Each is drawn in code on a 1280×768 canvas, with its own look for every drive mode, a day and a night palette, a start-up animation, its own turn signals and a green plate that shows when cruise is holding the speed. Each one also plays short sounds and a quiet loop whose pace and pitch follow the speed.",
+      "I prototyped ten directions first in the browser, in a small studio page at the exact screen size with simulated riding data, then ported the strongest ideas to Flutter.",
+      "The newest part lets the rider's phone unlock, lock, open the boot and pick a layout through the dash. The scooter checks its own PIN, nothing is sent unless it is known to be standing still, and “done” is only shown once the vehicle reports it. Mahout is the phone app on the other end.",
+      "Status: running on my own S1 Pro Gen 1, with a test build on GitHub. It is an independent community project, not made or endorsed by Ola Electric.",
+    ].join("\n\n"),
+    highlights: [
+      "17 full animated layouts, each with its own look per drive mode, by day and by night",
+      "Drawn entirely with Flutter's canvas, and tested in every mode, day and night, through start-up and mode changes",
+      "Layout sounds: short cues, plus a riding loop whose pace and pitch follow the speed",
+      "A turn-signal animation per layout, an unlock animation and a cruise plate",
+      "Draws half the frames when the scooter is parked, to save the battery",
+      "Phone remote: sealed one-time requests, PIN checked by the scooter, refused unless it is standing still",
+      "Android Auto one tap away on every full layout",
+    ],
+    tech: [
+      "Flutter",
+      "Dart",
+      "Riverpod",
+      "CustomPainter / Canvas",
+      "Kotlin",
+      "Android",
+      "OpenDash",
+    ],
+    decisions: [
+      {
+        problem:
+          "I wanted my own dashboard, but talking safely to a scooter is a project by itself.",
+        options: ["Write the vehicle layer from scratch", "Only re-colour an existing theme"],
+        chose: "Fork OpenDash and replace only the riding screen",
+        because:
+          "Its safety screens, lock and charging are already tested on real scooters and always draw on top, so a layout can be as wild as it likes without hiding a warning.",
+        cost: "I have to keep merging upstream, and the credit for the vehicle layer is not mine.",
+      },
+      {
+        problem: "Building and installing on the scooter for every visual change is slow.",
+        options: ["Test each idea on the scooter", "Draw static mock-ups"],
+        chose: "A browser studio at the real screen size, with simulated riding data",
+        because:
+          "Ten directions could be compared side by side, moving, before any Flutter was written.",
+        cost: "The winners had to be written twice.",
+      },
+      {
+        problem: "A phone that can unlock a scooter is a risk if it gets anything wrong.",
+        options: ["Trust the phone's own check", "Leave remote unlock out"],
+        chose: "The scooter checks the PIN and its own speed, and each request works once",
+        because:
+          "A copied request is useless, guesses are limited, and nothing moves unless the vehicle itself says it is stopped.",
+        cost: "When the scooter's electronics are asleep it cannot prove it is still, so it refuses until the power button is pressed.",
+      },
+    ],
+  },
+  {
+    ...base,
+    id: `${STATIC_ID_PREFIX}mahout`,
+    slug: "mahout",
+    title: "Mahout - Phone App for My Scooter",
+    category: "Mobile",
+    period: "Dec 2026 — ongoing",
+    role: "Solo developer & designer",
+    featured: true,
+    sort_order: 5,
+    live_url: null,
+    github_url: null,
+    github_visibility: "private",
+    summary:
+      "The companion app I wanted for my electric scooter: live battery and range over home Wi-Fi, every ride on a map, battery health down to the cell, one-tap unlock and boot, and a home screen that takes on the same theme as the dashboard.",
+    description: [
+      "Mahout is the phone side of S1 Dash. A mahout is the person who rides and looks after an elephant, and this one looks after a scooter. It is written in Flutter and has five pages: Home, Map, Rides, Battery and Dash.",
+      "Home shows the scooter turning over a moving scene, with the range left in each riding mode. Map answers “can I get there?” for any place, using OpenStreetMap. Rides is a journal by month and year, and it also lists trips the official record missed. Battery shows the charge as liquid at its real level, range by mode, health and the voltage of all fourteen cells.",
+      "Live readings come straight from the scooter over home Wi-Fi, while rides and battery history come read-only from my own Ola account. When the scooter is asleep the app shows the last reading and says how old it is, rather than going blank.",
+      "Unlock, lock and boot go through S1 Dash. The PIN is typed once, sealed before it leaves the phone, and kept in Android's encrypted storage only after the scooter has accepted it.",
+      "Every dashboard layout has a matching scene here in light and dark, so picking a theme changes the phone and the scooter together. Status: a personal app at version 0.6. The screens on this page use sample data.",
+    ].join("\n\n"),
+    highlights: [
+      "Live battery, range and lock state over home Wi-Fi, with the last reading kept when the scooter sleeps",
+      "One-tap unlock, lock and boot, with the PIN sealed and stored in Android's encrypted storage",
+      "“Can I get there?” search on OpenStreetMap, with the scooter's last known spot",
+      "Ride journal by month and year, including trips the official list never recorded",
+      "Battery health, charge curve and all 14 cell voltages",
+      "18 themes that match the dashboard's layouts, in light and dark",
+      "Every page tested at small, normal and large text sizes in both themes; an overflow fails the test",
+    ],
+    tech: [
+      "Flutter",
+      "Dart",
+      "gRPC",
+      "flutter_map / OpenStreetMap",
+      "Android Keystore storage",
+      "Widget tests",
+    ],
+    decisions: [
+      {
+        problem:
+          "The scooter is asleep most of the day, so a live-only app would usually be empty.",
+        options: ["Show a loading state", "Poll until it wakes"],
+        chose: "Keep the last reading and always say when it was taken",
+        because: "Yesterday's 64% with a time on it is useful. A spinner is not.",
+        cost: "Every number needs a timestamp beside it, and the interface has to find room for that.",
+      },
+      {
+        problem: "One-tap unlock means the phone has to remember a PIN.",
+        options: ["Ask for the PIN every time", "Save it as soon as it is typed"],
+        chose: "Store it encrypted, and only after the scooter has accepted it once",
+        because: "A mistyped PIN is never kept, and the daily case becomes a single tap.",
+        cost: "Anyone holding the unlocked phone near the scooter can unlock it, so the option can be turned off.",
+      },
+    ],
+  },
+  {
+    ...base,
+    id: `${STATIC_ID_PREFIX}nutristride`,
+    slug: "nutristride",
+    title: "NutriStride - AI Diet & Strava-Style Fitness App",
+    category: "Mobile",
+    period: "Dec 2026 — ongoing",
+    role: "Solo developer",
+    featured: true,
+    sort_order: 5,
+    live_url: null,
+    github_url: null,
+    github_visibility: "none",
+    summary:
+      "An Android-first Flutter app that joins GPS workout tracking, Health Connect steps and food logging built for Indian home cooking. It works offline, never saves an AI estimate without your review, and warns when a diet cuts too deep.",
+    description: [
+      "NutriStride is built local-first in Flutter with Riverpod, go_router and Drift SQLite (with FTS5 full-text search) so every screen works offline, with an outbox ready to sync to Firebase once a project is connected.",
+      "GPS tracking runs as an Android foreground service with MapLibre and OpenFreeMap vector tiles, GPS noise filtering (accuracy, speed spikes, stationary drift), per-kilometre splits and encoded polylines. A Health Connect deduplicator reads Samsung Health steps while excluding NutriStride's own workout windows so active calories are never double-counted.",
+      "Nutrition logging combines a bundled 56-item offline IFCT-2017 Indian staples database (with household units like katori, ladle and piece), barcode scanning, and Gemini Vision photo/label analysis through firebase_ai with a strict JSON schema and zero API keys in the APK. Every AI scan opens a Mandatory Editable Review Sheet with a cooking oil/ghee stepper and 1-tap meal presets.",
+      "Hair-safe guardrails monitor daily and 3-day rolling protein, fat and deficit floors (>700 kcal deficit alerts), while the Dynamic Exercise Gap Engine translates any calorie surplus into body-weight-calibrated walk, cycle or jog durations — plus a 15-minute TTS-guided bodyweight circuit timer and daily micronutrient, hydration and sleep check-ins.",
+      "Status: three of five phases are built and running on my own phone. A voice and camera coach and weekly calorie calibration are next. The screens on this page use sample data.",
+    ].join("\n\n"),
+    highlights: [
+      "Local-first Drift SQLite with full-text food search and a Firestore outbox",
+      "Foreground-service GPS tracker with MapLibre + OpenFreeMap vector tiles and per-km splits",
+      "Health Connect deduplicator that syncs Samsung Health steps without double-counting GPS workouts",
+      "Gemini Vision meal photo & label OCR (firebase_ai, zero API keys in APK) + Mandatory Editable Review Sheet",
+      "Offline IFCT-2017 Indian staples database with katori/ladle/piece units, barcode scanner and 1-tap presets",
+      "Hair-safe fat-loss guardrails, Dynamic MET Exercise Gap Engine and 15-minute TTS bodyweight circuit timer",
+      "Unit tests for the energy maths, GPS filter and step deduplication",
+    ],
+    tech: [
+      "Flutter",
+      "Dart",
+      "Riverpod",
+      "Drift SQLite",
+      "Firebase",
+      "Gemini API",
+      "MapLibre",
+      "Health Connect",
+      "Text-to-Speech",
+      "Material 3",
+    ],
+    decisions: [
+      {
+        problem:
+          "AI calorie estimators frequently miss cooking oil/ghee in Indian home-cooked meals and hallucinate portions.",
+        options: ["Auto-save AI estimates directly to the daily log"],
+        chose:
+          "Force every AI photo scan through a Mandatory Editable Review Sheet with an Oil/Ghee tsp stepper and Indian household units",
+        because:
+          "Keeping the user in the loop with fast controls turns a rough AI guess into an accurate log in under ten seconds.",
+        cost: "One extra confirmation step on every logged meal.",
+      },
+      {
+        problem: "Shipping a Gemini API key inside a mobile APK exposes the key to extraction.",
+        options: ["Bundle an API key in .env", "Host a paid proxy server"],
+        chose:
+          "Use Firebase AI Logic (firebase_ai) protected by Firebase App Check (Play Integrity) on the $0 Spark tier",
+        because:
+          "Zero API keys live in the APK, meal photos stay compressed locally on-device (WebP), and cloud hosting costs remain $0.",
+        cost: "Requires Play Integrity attestation on physical devices.",
+      },
+    ],
+  },
+  {
+    ...base,
+    id: `${STATIC_ID_PREFIX}trio`,
+    slug: "trio",
+    title: "Trio - Multi-AI Desktop Workspace",
+    category: "Desktop",
+    period: "Nov 2026 – Dec 2026",
+    role: "Solo developer",
+    featured: true,
+    sort_order: 5,
+    live_url: null,
+    github_url: null,
+    github_visibility: "none",
+    summary:
+      "One Electron desktop window for Claude, Codex (ChatGPT) and Gemini — using the subscriptions you already pay for through their official CLIs with zero API keys. Supports per-message model/effort switching, side-by-side 3-AI answers, message queuing, slash prompts and file/screenshot attachments.",
+    description: [
+      "Switching between Claude Code, Codex CLI and Gemini in separate terminals breaks flow and splits context. Trio drives all three official CLIs (claude, codex, agy) in the background from a single clean desktop interface built with Electron, React, TypeScript and Tailwind CSS.",
+      "Press Ctrl+1/2/3 to target a specific AI and effort level per message, or Ctrl+4 to ask all three at once and compare their answers side by side. Switching models mid-conversation hands the new AI the full context so far, and 'Ask another' on any reply fetches a second opinion right next to it.",
+      "Built for real coding workflows: queue follow-up prompts while an AI is still working (reorder, edit or send now), attach project files with @ or drag-and-drop screenshots, and run custom or project-level .claude/commands/*.md slash prompts.",
+    ].join("\n\n"),
+    highlights: [
+      "Unified desktop app driving Claude Code, Codex CLI and Gemini (Antigravity CLI) with zero API keys",
+      "Side-by-side 3-AI mode (Ctrl+4) and 'Ask another' second-opinion comparison on any reply",
+      "Mid-chat model handoff, per-message effort levels (Auto to Max) and editable follow-up message queue",
+      "Custom slash prompts + automatic discovery of .claude/commands/*.md project prompts",
+      "@-mention project file picker, drag-and-drop attachments and pasted screenshot support",
+    ],
+    tech: [
+      "Electron",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Radix UI",
+      "Motion",
+      "Node.js",
+      "Claude Code",
+      "Codex CLI",
+      "Gemini CLI",
+    ],
+    decisions: [
+      {
+        problem:
+          "Using multiple frontier models via API keys adds per-token billing on top of existing Pro/Plus subscriptions.",
+        options: ["Integrate OpenRouter / direct HTTP APIs"],
+        chose: "Orchestrate each provider's official signed-in CLI from Electron's main process",
+        because:
+          "Developers already pay for Claude Pro, ChatGPT Plus and Google AI Pro — driving their official CLIs gives full tool-use power with zero extra API spend.",
+        cost: "Requires the official CLIs to be installed and signed in locally.",
+      },
+    ],
+  },
+  {
+    ...base,
+    id: `${STATIC_ID_PREFIX}devpilot`,
+    slug: "devpilot",
+    title: "DevPilot - Local AI Coding Telemetry & Task Board",
+    category: "Desktop",
+    period: "Oct 2026",
+    role: "Solo developer",
+    featured: false,
+    sort_order: 6,
+    live_url: null,
+    github_url: null,
+    github_visibility: "none",
+    summary:
+      "A local-first, zero-dependency Python dashboard for tracking Claude Code and OpenAI Codex token activity across 7/14/30/90-day windows, per-project breakdowns and a SQLite Kanban task board — running strictly on 127.0.0.1 with no cloud services or API keys.",
+    description: [
+      "DevPilot reads local session logs from Claude Code and OpenAI Codex (without modifying them) and renders a clean dark developer cockpit on localhost. It charts daily token activity, active sessions and top projects by working directory.",
+      "Alongside telemetry, it includes a persistent SQLite task board (To do / In progress / Done) with agent assignment, plus a read-only snapshot of last-observed rate limits when present in local logs.",
+      "Built with Python's standard library only — no pip install, no cloud backend, no account tokens, bound strictly to 127.0.0.1.",
+    ].join("\n\n"),
+    highlights: [
+      "Observed local token activity charts across Claude Code and OpenAI Codex (7 / 14 / 30 / 90 days)",
+      "Project-by-project token breakdown inferred from local working directories",
+      "Built-in SQLite Kanban task board with To do / In progress / Done and agent assignment",
+      "Zero external dependencies: pure Python standard library, strictly 127.0.0.1 local-first",
+    ],
+    tech: ["Python", "SQLite", "HTML", "CSS", "JavaScript", "Linux"],
+    decisions: [
+      {
+        problem:
+          "Developer telemetry tools often require cloud accounts, heavy Node builds or external packages.",
+        options: ["Build a Next.js + Postgres app"],
+        chose: "Pure Python standard library HTTP server + SQLite bound to 127.0.0.1",
+        because:
+          "It starts in under a second with zero pip installs, keeps local logs completely private on the machine and never breaks on dependency upgrades.",
+        cost: "All charts and UI components are hand-rolled in vanilla HTML/CSS/JS.",
+      },
+    ],
+  },
 ];
+
+/**
+ * Corrections laid over database rows at read time, for facts that changed
+ * after the row was written: a new address, a later period, new capabilities.
+ * `live_url: null` takes a dead link off the site. Saving the same fact from
+ * /admin makes the entry here redundant, so delete it then.
+ */
+export type ProjectUpdate = {
+  live_url?: string | null;
+  category?: string;
+  period?: string;
+  summary?: string;
+  extraTech?: string[];
+  extraHighlights?: string[];
+};
+
+export const PROJECT_UPDATES: Record<string, ProjectUpdate> = {
+  "estate-ulagam": {
+    live_url: "https://estateulagam.com",
+    period: "Aug 2026 — ongoing",
+    extraTech: ["Supabase", "Cloudflare Workers", "Stripe", "React Native (Expo)", "PostHog"],
+    extraHighlights: [
+      "Stripe payments for prepaid listing plans, a refund when a listing is rejected, and PDF invoices with receipts",
+      "Companion Android and iOS app (Expo) that shares the website's Supabase backend and domain code",
+      "Visitor analytics that start only after consent, shown inside the admin reports",
+      "Moved to Cloudflare Workers at estateulagam.com, with a Content-Security-Policy nonce on every page",
+    ],
+  },
+  "aarrkkaa-international": {
+    period: "Jun 2026 — ongoing",
+    extraTech: ["Cloudflare Workers", "Supabase", "Prisma"],
+    extraHighlights: [
+      "Find My Seal: answer a few questions about the equipment and get the seal type that fits",
+      "Part search and a quote list, so several products go out as one enquiry",
+      "Animated explainers that show how a pump, a mechanical seal and a valve work",
+      "Moved to Cloudflare Workers; public pages are served from the edge cache and renewed in the background",
+    ],
+  },
+  anibakes: {
+    // The Vercel deployment is disabled (HTTP 402). Remove these two lines when it is back.
+    live_url: null,
+    category: "Web",
+  },
+  velocity: {
+    period: "Jun 2026 — ongoing",
+    summary:
+      "A streaming web app with companion Flutter apps for Android and Windows, built around a personal TorBox cloud library: search, a poster-style activity page, and a full-featured player with subtitles and audio tracks.",
+    extraTech: ["Clerk", "hls.js", "Datadog RUM", "Netlify"],
+    extraHighlights: [
+      "Version 5.1: rebuilt Android app, redesigned web player, subtitles, audio-track switching and one-tap hand-off to VLC",
+      "Clerk sign-in, Datadog monitoring and in-app updates from GitHub releases",
+    ],
+  },
+};
 
 /**
  * “How it works” — the request path through each system, step by step.
@@ -592,38 +931,6 @@ export const PROJECT_FLOWS: Record<string, FlowStep[]> = {
       tech: "playwright-core · Chromium",
     },
   ],
-  "through-vacations": [
-    {
-      title: "Research",
-      detail:
-        "A written study of the agency's Instagram sets the voice, the trips and the rules: no invented reviews, ratings or promises.",
-      tech: "INSTAGRAM-RESEARCH.md",
-    },
-    {
-      title: "Content",
-      detail:
-        "Trips, itineraries, travel facts and journal stories are typed data behind one data layer that every page reads from.",
-      tech: "lib/data · lib/mock",
-    },
-    {
-      title: "Photos",
-      detail:
-        "A script fetches Unsplash and Wikimedia Commons photos, converts them to WebP and records each attribution for /credits.",
-      tech: "Python · WebP",
-    },
-    {
-      title: "Plan",
-      detail:
-        "Visitors browse the board, shape a trip and send a reserve request or a WhatsApp message. Nothing asks for payment.",
-      tech: "Next.js 16 · RHF + Zod",
-    },
-    {
-      title: "Answer",
-      detail:
-        "The travel desk lists bookings by stage and quote requests. Supabase and admin sign-in replace the demo store next.",
-      tech: "Admin · Supabase (next)",
-    },
-  ],
   "jlab-buds-linux": [
     {
       title: "Decompile",
@@ -654,6 +961,147 @@ export const PROJECT_FLOWS: Record<string, FlowStep[]> = {
       detail:
         "A D-Bus service owns the link. The KDE app, the CLI and the global shortcuts all talk to it.",
       tech: "systemd · PySide6 · Kirigami",
+    },
+  ],
+  "through-vacations": [
+    {
+      title: "Explore",
+      detail:
+        "Trip pages are prerendered from the bundled catalogue, with published edits merged over them by slug.",
+      tech: "Next.js 16 · OpenNext",
+    },
+    {
+      title: "Ask or hold",
+      detail:
+        "A quote request or a seat hold is validated and stored. Capacity is enforced by the database.",
+      tech: "Zod · Cloudflare D1",
+    },
+    {
+      title: "Quote",
+      detail:
+        "The travel desk builds a quotation and sends a branded PDF with a private page where the customer accepts.",
+      tech: "React PDF · Resend",
+    },
+    {
+      title: "Confirm",
+      detail:
+        "An accepted quotation becomes a booking, then a voucher. The traveller follows it in My Trip.",
+      tech: "Better Auth · Drizzle",
+    },
+  ],
+  "s1-dash": [
+    {
+      title: "Read",
+      detail: "OpenDash's vehicle layer reports speed, mode, battery, range and signals.",
+      tech: "OpenDash · Kotlin",
+    },
+    {
+      title: "Frame",
+      detail: "The readings become one immutable frame, so every layout draws from the same facts.",
+      tech: "Riverpod · Dart",
+    },
+    {
+      title: "Draw",
+      detail:
+        "The chosen layout paints the frame, its mode change and its start-up on a 1280×768 canvas.",
+      tech: "CustomPainter",
+    },
+    {
+      title: "Protect",
+      detail:
+        "Tell-tales, alerts and safety screens are drawn on top, whatever the layout is doing.",
+      tech: "OpenDash",
+    },
+  ],
+  mahout: [
+    {
+      title: "Find",
+      detail:
+        "Looks for the scooter on home Wi-Fi or the phone's hotspot, and checks that it answers like one.",
+      tech: "Dart sockets",
+    },
+    {
+      title: "Read",
+      detail:
+        "Live readings come from the scooter. Rides and battery history come read-only from the owner's account.",
+      tech: "gRPC · HTTPS",
+    },
+    {
+      title: "Ask",
+      detail:
+        "Unlock, lock and boot are sealed and sent to S1 Dash, which checks the PIN and that it is standing still.",
+      tech: "Pointy Castle",
+    },
+    {
+      title: "Show",
+      detail:
+        "The answer, or the last known state with its time, appears in the theme the dashboard is wearing.",
+      tech: "Flutter",
+    },
+  ],
+  nutristride: [
+    {
+      title: "Track",
+      detail:
+        "Foreground GPS service plots live MapLibre routes while Health Connect deduplicates Samsung Health steps.",
+      tech: "Flutter · MapLibre · Health Connect",
+    },
+    {
+      title: "Scan",
+      detail:
+        "Snap a meal photo or barcode; Gemini Vision (firebase_ai) extracts items with zero API keys in the APK.",
+      tech: "Gemini Vision · App Check",
+    },
+    {
+      title: "Review",
+      detail:
+        "Mandatory Editable Review Sheet adjusts oil/ghee tsp, Indian household units and saves 1-tap presets.",
+      tech: "Drift SQLite · IFCT-2017",
+    },
+    {
+      title: "Guard & Coach",
+      detail:
+        "Hair-safe guardrails, Dynamic MET Exercise Engine and TTS bodyweight timer keep fat loss sustainable.",
+      tech: "Riverpod · flutter_tts",
+    },
+  ],
+  trio: [
+    {
+      title: "Compose",
+      detail:
+        "Write a prompt, attach files with @ or paste screenshots, and choose Claude, Codex, Gemini or all three.",
+      tech: "React · Electron",
+    },
+    {
+      title: "Dispatch",
+      detail:
+        "Electron main process drives each provider's official signed-in CLI with effort flags — zero API keys.",
+      tech: "Node.js · Official CLIs",
+    },
+    {
+      title: "Compare",
+      detail:
+        "View side-by-side answers, hand off context mid-chat or queue follow-up prompts while models work.",
+      tech: "IPC · Streaming",
+    },
+  ],
+  devpilot: [
+    {
+      title: "Scan",
+      detail:
+        "Read-only scanner parses local Claude Code and Codex session logs without touching provider files.",
+      tech: "Python stdlib",
+    },
+    {
+      title: "Aggregate",
+      detail: "Computes 7/14/30/90-day token curves, session counts and per-project breakdowns.",
+      tech: "JSONL · Analytics",
+    },
+    {
+      title: "Plan",
+      detail:
+        "Localhost dark dashboard combines usage charts with a persistent SQLite Kanban task board.",
+      tech: "127.0.0.1 · SQLite",
     },
   ],
 };

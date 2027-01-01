@@ -1,0 +1,252 @@
+/* Print styles for the case-study PDFs (scripts/build-docs.mjs). */
+@page {
+  size: A4;
+  margin: 16mm 17mm 18mm;
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font:
+      8pt "Inter",
+      sans-serif;
+    color: #6b6b66;
+  }
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  font:
+    400 9.6pt/1.55 "Inter",
+    "Noto Sans Tamil",
+    sans-serif;
+  color: #2b2b28;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 8pt;
+  color: #6b6b66;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 2.2mm;
+  font:
+    600 10pt "Inter Tight",
+    sans-serif;
+  color: #141412;
+}
+.brand svg {
+  height: 5mm;
+}
+h1,
+h2,
+h3 {
+  font-family: "Inter Tight", sans-serif;
+  color: #141412;
+  text-wrap: balance;
+  break-after: avoid;
+}
+h1 {
+  font-size: 34pt;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin-top: 15mm;
+}
+.descriptor {
+  font:
+    600 13pt "Inter Tight",
+    sans-serif;
+  color: #6b6b66;
+  margin-top: 2mm;
+}
+.lede {
+  font-size: 11.5pt;
+  line-height: 1.5;
+  margin-top: 6mm;
+  max-width: 155mm;
+  color: #141412;
+}
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3mm 10mm;
+  margin: 7mm 0;
+  padding-top: 4mm;
+  border-top: 0.3mm solid #141412;
+}
+dt {
+  font-size: 7.6pt;
+  color: #6b6b66;
+}
+dd {
+  font-weight: 500;
+  font-size: 9pt;
+  color: #141412;
+  max-width: 72mm;
+}
+.cover {
+  display: block;
+  width: 100%;
+  max-height: 108mm;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 2mm;
+  border: 0.2mm solid #d9d9d2;
+}
+section {
+  margin-top: 10mm;
+}
+h2 {
+  font-size: 16pt;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 3.5mm;
+}
+section > p {
+  max-width: 158mm;
+  text-wrap: pretty;
+}
+section > p + p {
+  margin-top: 2.8mm;
+}
+ul {
+  padding-left: 4.5mm;
+  columns: 2;
+  column-gap: 9mm;
+}
+li {
+  break-inside: avoid;
+}
+ul li {
+  margin-bottom: 2mm;
+}
+ul li::marker {
+  color: #f33a11;
+}
+.flow {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+}
+.flow li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 8mm 32mm 1fr 42mm;
+  gap: 2mm;
+  padding: 2.4mm 0;
+  border-top: 0.2mm solid #d9d9d2;
+}
+.flow li::before {
+  content: counter(step);
+  font-weight: 600;
+  color: #d52f0a;
+}
+.flow small {
+  font-size: 8pt;
+  color: #6b6b66;
+}
+article {
+  break-inside: avoid;
+  padding: 3.5mm 0;
+  border-top: 0.2mm solid #d9d9d2;
+}
+h3 {
+  font-size: 10.5pt;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 2mm;
+  max-width: 158mm;
+}
+article p {
+  padding-left: 20mm;
+  text-indent: -20mm;
+}
+article b {
+  display: inline-block;
+  width: 20mm;
+  text-indent: 0;
+  font-weight: 500;
+  color: #6b6b66;
+}
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5mm;
+}
+figure {
+  break-inside: avoid;
+}
+figure.wide {
+  width: calc(50% - 2.5mm);
+}
+figure.tall {
+  width: calc(25% - 3.75mm);
+}
+figure img {
+  display: block;
+  width: 100%;
+  border-radius: 1.2mm;
+  border: 0.2mm solid #d9d9d2;
+}
+figcaption {
+  font-size: 7.8pt;
+  line-height: 1.35;
+  color: #6b6b66;
+  margin-top: 1.4mm;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3mm;
+  margin: 5mm 0;
+  break-inside: avoid;
+}
+.swatches i {
+  display: block;
+  height: 17mm;
+  border-radius: 1.2mm;
+  border: 0.2mm solid #d9d9d2;
+  margin-bottom: 1.6mm;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.swatches b,
+.swatches span,
+.swatches small {
+  display: block;
+  font-size: 7.8pt;
+  line-height: 1.35;
+  font-weight: 400;
+}
+.swatches b {
+  font-weight: 600;
+  color: #141412;
+}
+.swatches small {
+  color: #6b6b66;
+}
+.face {
+  break-inside: avoid;
+  display: grid;
+  grid-template-columns: 50mm 1fr;
+  align-items: baseline;
+  gap: 4mm;
+  border-top: 0.2mm solid #d9d9d2;
+  padding: 2.4mm 0;
+}
+.face small {
+  font-size: 8pt;
+  color: #6b6b66;
+}
+.face p {
+  font-size: 17pt;
+  line-height: 1.15;
+  color: #141412;
+}
+.rules {
+  columns: 1;
+  margin-top: 4mm;
+}

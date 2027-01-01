@@ -5,6 +5,7 @@ import {
   Clock,
   Download,
   Github,
+  Instagram,
   Linkedin,
   Mail,
   MapPin,
@@ -104,6 +105,14 @@ const CHANNELS = [
     href: site.linkedin,
     accent: "hog-green",
   },
+  {
+    icon: Instagram,
+    label: "Instagram",
+    value: "@nivas_sri_001",
+    note: "For the less formal version.",
+    href: site.instagram,
+    accent: "hog-purple",
+  },
 ] as const;
 
 /* ==========================================================================
@@ -149,6 +158,14 @@ const CONNECT_SCRIPTS: Record<string, { cmd: string; steps: string[] }> = {
       "200 OK (28ms)",
       "Repos: Bakesite, Seals, Tamil_text_Summary, …",
       "Done — click the GitHub card to browse.",
+    ],
+  },
+  instagram: {
+    cmd: "connect --channel=instagram",
+    steps: [
+      "Looking for a good angle…",
+      "Matched: @nivas_sri_001",
+      "Done — click the Instagram card to say hello.",
     ],
   },
   linkedin: {
@@ -236,7 +253,10 @@ function Console({
           setLogs((prev) => [
             ...prev,
             { text: "Available commands", type: "bold" },
-            { text: "/ping [email|phone|github|linkedin]   test a channel", type: "output" },
+            {
+              text: "/ping [email|phone|github|linkedin|instagram]   test a channel",
+              type: "output",
+            },
             { text: "/msg  [text]                          queue a message", type: "output" },
             { text: "/whoami                               print the specs", type: "output" },
             { text: "/hire                                 the short pitch", type: "output" },
@@ -257,7 +277,7 @@ function Console({
             { text: "Role        Full-stack engineer", type: "output" },
             { text: "Education   MCA, Pondicherry University — 8.79/10", type: "output" },
             { text: "Core        TypeScript · React · Python · Flutter", type: "output" },
-            { text: "Shipped     3 products in production", type: "output" },
+            { text: "Shipped     5 products in production", type: "output" },
             { text: "Status      Available for work", type: "success" },
           ]);
           break;
@@ -266,7 +286,7 @@ function Console({
           setLogs((prev) => [
             ...prev,
             { text: "I build whole products, not slices of them.", type: "output" },
-            { text: "Three are live right now, all shipped solo.", type: "output" },
+            { text: "Five are live right now, all shipped solo.", type: "output" },
             { text: `Email ${site.email} and I'll reply within a day.`, type: "success" },
           ]);
           break;
@@ -277,7 +297,7 @@ function Console({
             setLogs((prev) => [
               ...prev,
               {
-                text: "Usage: /ping [email|phone|github|linkedin]",
+                text: "Usage: /ping [email|phone|github|linkedin|instagram]",
                 type: "error",
               },
             ]);

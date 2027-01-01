@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { publicClient, isMissingTable } from "@/lib/supabase-public";
 import type { TablesUpdate } from "@/integrations/supabase/types";
 import {
@@ -80,8 +81,7 @@ export const savePainting = createServerFn({ method: "POST" })
     const clampInt = (value: unknown, max: number) =>
       Math.max(0, Math.min(max, Math.floor(Number(value) || 0)));
 
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: row, error } = await supabaseAdmin
+    const { data: row, error } = await publicClient()
       .from("paintings")
       .insert({
         artist_name: data.name.trim().slice(0, MAX_NAME),
@@ -98,7 +98,7 @@ export const savePainting = createServerFn({ method: "POST" })
 
     if (error) {
       if (isMissingTable(error)) {
-        throw new Error("The wall is not open yet — the database migration still has to run.");
+        throw new Error("The wall is not open yet. Please try again another day.");
       }
       throw new Error(error.message);
     }
@@ -108,31 +108,25 @@ export const savePainting = createServerFn({ method: "POST" })
 /* ==========================================================================
  * Admin
  *
- * Both of these read and write the email column and the hidden flag, so they
- * live behind /admin, which is already gated by the authenticated route and
- * the `has_role` check in the auth middleware.
+ * A server function is a public endpoint, whatever page calls it. These run as
+ * the signed-in caller, and the database decides whether that caller is an
+ * admin (see the guestbook_access_rules migration).
  * ======================================================================== */
 
-export const listPaintingsForAdmin = createServerFn({ method: "GET" }).handler(
-  async (): Promise<{ paintings: AdminPainting[]; pending: boolean }> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data, error } = await supabaseAdmin
-      .from("paintings")
-      // Unrated first: the queue exists to be emptied.
-      .select(`${PUBLIC_COLUMNS}, artist_email, hidden`)
-      .order("rating", { ascending: true, nullsFirst: true })
-      .order("created_at", { ascending: false })
-      .limit(500);
-
+export const listPaintingsForAdmin = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }): Promise<{ paintings: AdminPainting[]; pending: boolean }> => {
+    // Unrated first: the queue exists to be emptied.
+    const { data, error } = await context.supabase.rpc("admin_list_paintings");
     if (error) {
       if (isMissingTable(error)) return { paintings: [], pending: true };
       throw new Error(error.message);
     }
     return { paintings: (data ?? []) as unknown as AdminPainting[], pending: false };
-  },
-);
+  });
 
 export const ratePainting = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator(
     (data: {
       id: string;
@@ -142,7 +136,7 @@ export const ratePainting = createServerFn({ method: "POST" })
       hidden?: boolean;
     }) => data,
   )
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
     if (!/^[0-9a-f-]{36}$/i.test(data.id)) throw new Error("Unknown painting.");
 
     const rating =
@@ -157,18 +151,25 @@ export const ratePainting = createServerFn({ method: "POST" })
     if (data.featured !== undefined) patch.featured = Boolean(data.featured);
     if (data.hidden !== undefined) patch.hidden = Boolean(data.hidden);
 
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("paintings").update(patch).eq("id", data.id);
+    const { error, count } = await context.supabase
+      .from("paintings")
+      .update(patch, { count: "exact" })
+      .eq("id", data.id);
     if (error) throw new Error(error.message);
+    if (!count) throw new Error("Nothing changed. Is this account an admin?");
     return { ok: true };
   });
 
 export const deletePainting = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((data: { id: string }) => data)
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
     if (!/^[0-9a-f-]{36}$/i.test(data.id)) throw new Error("Unknown painting.");
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("paintings").delete().eq("id", data.id);
+    const { error, count } = await context.supabase
+      .from("paintings")
+      .delete({ count: "exact" })
+      .eq("id", data.id);
     if (error) throw new Error(error.message);
+    if (!count) throw new Error("Nothing deleted. Is this account an admin?");
     return { ok: true };
   });

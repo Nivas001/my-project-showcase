@@ -140,8 +140,7 @@ export function Notes() {
             <p className="micro px-1 py-4 text-muted-foreground">Reading the board…</p>
           ) : data?.pending ? (
             <p className="px-1 py-4 text-[12px] leading-relaxed text-muted-foreground">
-              The board is not open yet — the database migration still has to run. Everything else
-              in here works; posting will start the moment it does.
+              The board opens soon. You can look around now, and post once it does.
             </p>
           ) : visible.length === 0 ? (
             <p className="px-1 py-4 text-[12px] leading-relaxed text-muted-foreground">

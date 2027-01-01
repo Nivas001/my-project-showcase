@@ -9,6 +9,7 @@ import { EASE, Eyebrow, FadeIn, RiseWords } from "./fx";
 const LINKS = [
   { label: "GitHub", href: site.github },
   { label: "LinkedIn", href: site.linkedin },
+  { label: "Instagram", href: site.instagram },
   { label: "Résumé", href: site.resumeUrl, download: true },
   { label: "Phone", href: `tel:${site.phone.replace(/\s/g, "")}` },
 ] as const;

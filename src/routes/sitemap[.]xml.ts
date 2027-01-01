@@ -1,3 +1,5 @@
+import { TALE_INDEX } from "@/content/tales";
+import { ARTICLES } from "@/content/writing";
 import { createFileRoute } from "@tanstack/react-router";
 import { site } from "@/lib/site";
 import { STORY_INDEX } from "@/content/horror/manifest";
@@ -24,6 +26,15 @@ const STATIC_ENTRIES: Entry[] = [
   { path: "/fun", changefreq: "monthly", priority: "0.4" },
   { path: "/horror", changefreq: "monthly", priority: "0.4" },
   { path: "/apps", changefreq: "monthly", priority: "0.4" },
+  { path: "/writing", changefreq: "monthly", priority: "0.7" },
+  ...ARTICLES.map((a) => ({ path: `/writing/${a.slug}`, changefreq: "yearly", priority: "0.6" })),
+  { path: "/stories", changefreq: "monthly", priority: "0.5" },
+  ...TALE_INDEX.map((t) => ({
+    path: `/stories/${t.slug}`,
+    changefreq: "monthly",
+    priority: "0.4",
+  })),
+  { path: "/play/sunny-acres", changefreq: "monthly", priority: "0.5" },
   { path: "/play/ship-it", changefreq: "monthly", priority: "0.4" },
   { path: "/wall", changefreq: "monthly", priority: "0.3" },
   { path: "/genz", changefreq: "monthly", priority: "0.3" },

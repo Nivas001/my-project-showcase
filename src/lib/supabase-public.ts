@@ -43,7 +43,8 @@ export function isMissingTable(error: { code?: string; message?: string } | null
   //            "Could not find the table ... in the schema cache" instead.
   // Only matching the Postgres code meant the empty state never fired and the
   // page threw to its error boundary instead.
-  if (error.code === "42P01" || error.code === "PGRST205") return true;
+  //   PGRST202 the same answer for a function, such as the admin listings.
+  if (["42P01", "PGRST205", "PGRST202"].includes(error.code ?? "")) return true;
   const message = error.message ?? "";
   return /relation .* does not exist/i.test(message) || /could not find the table/i.test(message);
 }

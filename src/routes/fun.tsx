@@ -3,7 +3,9 @@ import { canonical } from "@/lib/site";
 import { useEffect, useMemo, useState } from "react";
 import {
   Bug,
+  Flame,
   Gamepad2,
+  GitMerge,
   Ghost,
   Keyboard,
   Layers,
@@ -20,6 +22,8 @@ import {
 import { GAMES, type GameId } from "@/lib/games";
 import { PageHero, SectionLabel, SplitLines, Sticker } from "@/components/kit";
 import { BugHunt } from "@/components/games/BugHunt";
+import { HotFix } from "@/components/games/HotFix";
+import { MergeDay } from "@/components/games/MergeDay";
 import { FullStack } from "@/components/games/FullStack";
 import { DeployDash } from "@/components/games/DeployDash";
 import { SnakeByte } from "@/components/games/SnakeByte";
@@ -37,7 +41,7 @@ import { GAME_CONFIG } from "@/lib/games";
 
 const TITLE = "The Arcade — Srinivas M";
 const DESCRIPTION =
-  "Seven browser mini-games with synthesised sound and a public leaderboard: Full Stack, Bug Hunt, Deploy Dash, Snake Byte, Memory Stack, Code Sprint and Reaction Time.";
+  "Nine quick browser games with a public leaderboard, plus two full-screen 3D ones: the farming game Sunny Acres and the startup tycoon Ship It Inc.";
 
 export const Route = createFileRoute("/fun")({
   head: () => ({
@@ -62,6 +66,8 @@ const GAME_ICONS: Record<GameId, typeof Bug> = {
   "code-sprint": Keyboard,
   "reaction-time": Timer,
   "full-stack": Layers,
+  "merge-day": GitMerge,
+  hotfix: Flame,
 };
 
 export function FunPage() {
@@ -86,7 +92,7 @@ export function FunPage() {
 
 function Arcade() {
   const audio = useArcadeAudio();
-  const [active, setActive] = useState<GameId>("full-stack");
+  const [active, setActive] = useState<GameId>("merge-day");
   const [lastScore, setLastScore] = useState<number | undefined>(undefined);
   const [roast, setRoast] = useState<{ tier: string; line: string } | null>(null);
   const [idle, setIdle] = useState<string>(IDLE_TAUNTS[0]!);
@@ -132,7 +138,7 @@ function Arcade() {
       <PageHero
         index="01"
         label="The arcade"
-        lines={["Seven games.", "One leaderboard."]}
+        lines={["Nine quick games.", "Two big ones."]}
         lede="A real arcade wired into a CV. Every sound on this page is synthesised in your browser — no audio files, no autoplay, nothing starts until you press Start."
       >
         <div className="flex flex-wrap items-center gap-3">
@@ -264,6 +270,8 @@ function Arcade() {
                     glitch-9000 says: “{idle}”
                   </p>
 
+                  {active === "merge-day" && <MergeDay onGameOver={handleGameOver} />}
+                  {active === "hotfix" && <HotFix onGameOver={handleGameOver} />}
                   {active === "full-stack" && <FullStack onGameOver={handleGameOver} />}
                   {active === "bug-hunt" && <BugHunt onGameOver={handleGameOver} />}
                   {active === "deploy-dash" && <DeployDash onGameOver={handleGameOver} />}

@@ -1,5 +1,17 @@
 export const GAMES = [
   {
+    id: "merge-day",
+    label: "Merge Day",
+    description: "Slide and merge: typo, commit, branch, PR… all the way to a unicorn.",
+    tip: "Keep your biggest tile in one corner and never swipe away from it.",
+  },
+  {
+    id: "hotfix",
+    label: "Hotfix",
+    description: "Break walls of error codes before they break production.",
+    tip: "The edge of the paddle sends the ball out flat. Use it to get behind the wall.",
+  },
+  {
     id: "full-stack",
     label: "Full Stack",
     description: "Drop each layer of a product onto the tower. Overhang gets cut.",
@@ -59,6 +71,8 @@ export function isGameId(value: string): value is GameId {
 }
 
 export const GAME_CONFIG: Record<GameId, { unit: string; ascending: boolean; maxScore: number }> = {
+  "merge-day": { unit: "pts", ascending: false, maxScore: 999999 },
+  hotfix: { unit: "pts", ascending: false, maxScore: 999999 },
   "full-stack": { unit: "floors", ascending: false, maxScore: 9999 },
   "bug-hunt": { unit: "bugs", ascending: false, maxScore: 9999 },
   "deploy-dash": { unit: "pts", ascending: false, maxScore: 999999 },

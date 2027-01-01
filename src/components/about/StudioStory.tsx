@@ -45,7 +45,7 @@ const CHAPTERS: Chapter[] = [
   {
     tag: "⑤ then it leaves the screen",
     title: "…and becomes a product.",
-    body: "Six products are live right now — the site, the app, the database, the admin panel someone uses every day — each one built and deployed alone.",
+    body: "Five products are live right now — the site, the app, the database, the admin panel someone uses every day — each one built and deployed alone.",
   },
   {
     tag: "⑥ in person",

@@ -13,6 +13,7 @@ import {
   Gamepad2,
   Github,
   Hammer,
+  Instagram,
   Linkedin,
   Mail,
   MapPin,
@@ -111,10 +112,12 @@ const MENUS: Menu[] = [
     label: "About",
     items: [
       { kind: "route", label: "The long version", to: "/about", icon: User },
+      { kind: "route", label: "Writing", to: "/writing", icon: BookOpen },
       { kind: "link", label: "Résumé (PDF)", href: site.resumeUrl, icon: Download, download: true },
       { kind: "separator" },
       { kind: "link", label: "GitHub", href: site.github, icon: Github, hint: "External" },
       { kind: "link", label: "LinkedIn", href: site.linkedin, icon: Linkedin, hint: "External" },
+      { kind: "link", label: "Instagram", href: site.instagram, icon: Instagram, hint: "External" },
     ],
   },
   {
@@ -122,6 +125,8 @@ const MENUS: Menu[] = [
     label: "Detours",
     items: [
       { kind: "route", label: "The arcade", to: "/fun", icon: Gamepad2 },
+      { kind: "route", label: "Sunny Acres", to: "/play/sunny-acres", icon: Gamepad2 },
+      { kind: "route", label: "Stories", to: "/stories", icon: BookOpen },
       { kind: "route", label: "Horror stories", to: "/horror", icon: BookOpen },
       { kind: "route", label: "Beat an AI", to: "/how-to-be-smarter-than-an-ai", icon: Brain },
       { kind: "separator" },

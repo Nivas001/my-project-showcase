@@ -36,3 +36,12 @@ dist-ssr
 
 # Raw local assets
 asset/
+
+# Raw footage and references for the showreel (hundreds of MB)
+showreel/Ref/
+
+# KDE folder settings
+.directory
+
+# Supabase CLI link state
+supabase/.temp/

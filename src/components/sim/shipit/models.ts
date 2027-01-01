@@ -96,7 +96,7 @@ export function box(
   return m;
 }
 
-function cyl(
+export function cyl(
   rt: number,
   rb: number,
   h: number,
@@ -111,7 +111,7 @@ function cyl(
   );
 }
 
-function ball(r: number, material: THREE.Material | string, detail = 1) {
+export function ball(r: number, material: THREE.Material | string, detail = 1) {
   return mesh(
     new THREE.IcosahedronGeometry(r, detail),
     typeof material === "string" ? mat(material) : material,

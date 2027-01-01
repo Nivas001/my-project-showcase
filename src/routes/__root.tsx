@@ -7,6 +7,7 @@ import {
   useRouterState,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useCallback, useEffect, type ReactNode } from "react";
 
@@ -57,6 +58,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "96x96" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -109,6 +112,8 @@ function RootShell({ children }: { children: ReactNode }) {
  * ======================================================================== */
 
 const FOOTER_LINKS = [
+  { label: "Sunny Acres", to: "/play/sunny-acres" },
+  { label: "Stories", to: "/stories" },
   { label: "Horror stories", to: "/horror" },
   { label: "Playground", to: "/apps" },
   { label: "Beat an AI", to: "/how-to-be-smarter-than-an-ai" },
@@ -137,6 +142,14 @@ function SiteFooter() {
             className="transition-colors hover:text-foreground"
           >
             GitHub
+          </a>
+          <a
+            href={site.instagram}
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-foreground"
+          >
+            Instagram
           </a>
         </nav>
       </div>
@@ -173,7 +186,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
 

@@ -10,7 +10,7 @@ import { createServerFn } from "@tanstack/react-start";
  * green version means anything.
  *
  * Server-side because the browser cannot read a cross-origin response status:
- * a client-side fetch to anibakes.app is opaque at best and blocked at worst.
+ * a client-side fetch to estateulagam.com is opaque at best and blocked at worst.
  */
 
 export type SiteStatus = {

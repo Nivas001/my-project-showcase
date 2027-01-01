@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import portraitAsset from "@/assets/portrait.png.asset.json";
 
 const MAX_HITS = 3;
 
@@ -166,7 +165,7 @@ export function SmashFrame() {
             }}
           />
           <img
-            src={portraitAsset.url}
+            src="/portrait.png"
             alt="Portrait of Srinivas revealed behind the broken frame"
             className="relative h-[92%] w-full object-contain object-bottom"
             style={revealed ? { animation: "hero-float 6s ease-in-out 1s infinite" } : undefined}

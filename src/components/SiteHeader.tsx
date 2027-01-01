@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Moon, Search, Sun } from "lucide-react";
+import { LogoMark } from "@/components/Logo";
 import { site } from "@/lib/site";
 import { useTheme } from "@/lib/os/theme";
 import { cn } from "@/lib/utils";
@@ -9,11 +10,14 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { label: "Work", to: "/projects" },
   { label: "About", to: "/about" },
+  { label: "Writing", to: "/writing" },
   { label: "Arcade", to: "/fun" },
   { label: "Contact", to: "/contact" },
 ] as const;
 
 const MOBILE_EXTRA = [
+  { label: "Sunny Acres", to: "/play/sunny-acres" },
+  { label: "Stories", to: "/stories" },
   { label: "Horror stories", to: "/horror" },
   { label: "Playground", to: "/apps" },
 ] as const;
@@ -84,11 +88,11 @@ export function SiteHeader() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
           <Link
             to="/"
-            className="text-[15px] font-semibold tracking-[-0.02em] text-foreground"
+            className="flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.02em] text-foreground"
             aria-label={`${site.fullName} — home`}
           >
+            <LogoMark className="h-6 w-auto shrink-0" />
             {site.fullName}
-            <span className="text-accent">.</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">

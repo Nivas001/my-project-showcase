@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
-import { createClient } from "@supabase/supabase-js";
 import { isGameId, GAME_CONFIG, type GameScore } from "@/lib/games";
-import type { Database } from "@/integrations/supabase/types";
+import { publicClient } from "@/lib/supabase-public";
 
 const MAX_NICKNAME_LENGTH = 20;
 
@@ -20,19 +19,7 @@ export const getLeaderboard = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     if (!isGameId(data.game)) throw new Error("Unknown game.");
 
-    const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-    const supabase = createClient<Database>(process.env["SUPABASE_URL"]!, key, {
-      auth: { persistSession: false, autoRefreshToken: false },
-      global: {
-        fetch: (input, init) => {
-          const h = new Headers(init?.headers);
-          if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`)
-            h.delete("Authorization");
-          h.set("apikey", key);
-          return fetch(input, { ...init, headers: h });
-        },
-      },
-    });
+    const supabase = publicClient();
 
     const cfg = GAME_CONFIG[data.game as keyof typeof GAME_CONFIG];
     const { data: rows, error } = await supabase
@@ -65,9 +52,10 @@ export const submitScore = createServerFn({ method: "POST" })
       throw new Error("Score looks invalid.");
     }
 
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    // Row-level security allows public inserts here, so saving does not depend
+    // on the host having the service-role key.
 
-    const { data: inserted, error } = await supabaseAdmin
+    const { data: inserted, error } = await publicClient()
       .from("game_scores")
       .insert({
         game: data.game,

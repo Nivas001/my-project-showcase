@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { queryOptions } from "@tanstack/react-query";
 import { Brush, Clock, Star, X } from "lucide-react";
 import { canonical } from "@/lib/site";
@@ -68,7 +68,7 @@ function Stars({ rating, size = 3.5 }: { rating: number; size?: number }) {
 }
 
 function Wall() {
-  const { data } = useQuery(wallQuery);
+  const { data } = useSuspenseQuery(wallQuery);
   const { open } = useWindows();
   const [sort, setSort] = useState<Sort>("newest");
   const [zoom, setZoom] = useState<Painting | null>(null);
@@ -152,8 +152,7 @@ function Wall() {
 
           {data?.pending ? (
             <p className="mx-auto max-w-md text-center text-sm leading-relaxed text-muted-foreground">
-              The wall is not open yet — the database migration that creates it still has to run.
-              Paint works; saving will start the moment it does.
+              The wall opens soon. Paint already works, and you can hang things here once it does.
             </p>
           ) : shown.length === 0 ? (
             <div className="mx-auto max-w-md text-center">

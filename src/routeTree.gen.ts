@@ -26,8 +26,13 @@ import { Route as ApiRoastRouteImport } from './routes/api/roast'
 import { Route as HorrorIndexRouteImport } from './routes/horror.index'
 import { Route as HorrorSlugRouteImport } from './routes/horror.$slug'
 import { Route as PlayShipItRouteImport } from './routes/play.ship-it'
+import { Route as PlaySunnyAcresRouteImport } from './routes/play.sunny-acres'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
+import { Route as StoriesIndexRouteImport } from './routes/stories.index'
+import { Route as StoriesSlugRouteImport } from './routes/stories.$slug'
+import { Route as WritingIndexRouteImport } from './routes/writing.index'
+import { Route as WritingSlugRouteImport } from './routes/writing.$slug'
 import { Route as ApiPublicProjectDocRouteImport } from './routes/api/public/project-doc'
 import { Route as HorrorListenSlugRouteImport } from './routes/horror.listen.$slug'
 import { Route as ApiPublicProjectFileSplatRouteImport } from './routes/api/public/project-file.$'
@@ -116,6 +121,11 @@ const PlayShipItRoute = PlayShipItRouteImport.update({
   path: '/play/ship-it',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlaySunnyAcresRoute = PlaySunnyAcresRouteImport.update({
+  id: '/play/sunny-acres',
+  path: '/play/sunny-acres',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   id: '/projects/',
   path: '/projects/',
@@ -124,6 +134,26 @@ const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
 const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
   id: '/projects/$slug',
   path: '/projects/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoriesIndexRoute = StoriesIndexRouteImport.update({
+  id: '/stories/',
+  path: '/stories/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoriesSlugRoute = StoriesSlugRouteImport.update({
+  id: '/stories/$slug',
+  path: '/stories/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WritingIndexRoute = WritingIndexRouteImport.update({
+  id: '/writing/',
+  path: '/writing/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WritingSlugRoute = WritingSlugRouteImport.update({
+  id: '/writing/$slug',
+  path: '/writing/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicProjectDocRoute = ApiPublicProjectDocRouteImport.update({
@@ -159,9 +189,14 @@ export interface FileRoutesByFullPath {
   '/api/roast': typeof ApiRoastRoute
   '/horror/$slug': typeof HorrorSlugRoute
   '/play/ship-it': typeof PlayShipItRoute
+  '/play/sunny-acres': typeof PlaySunnyAcresRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/stories/$slug': typeof StoriesSlugRoute
+  '/writing/$slug': typeof WritingSlugRoute
   '/horror/': typeof HorrorIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/stories/': typeof StoriesIndexRoute
+  '/writing/': typeof WritingIndexRoute
   '/api/public/project-doc': typeof ApiPublicProjectDocRoute
   '/horror/listen/$slug': typeof HorrorListenSlugRoute
   '/api/public/project-file/$': typeof ApiPublicProjectFileSplatRoute
@@ -182,9 +217,14 @@ export interface FileRoutesByTo {
   '/api/roast': typeof ApiRoastRoute
   '/horror/$slug': typeof HorrorSlugRoute
   '/play/ship-it': typeof PlayShipItRoute
+  '/play/sunny-acres': typeof PlaySunnyAcresRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/stories/$slug': typeof StoriesSlugRoute
+  '/writing/$slug': typeof WritingSlugRoute
   '/horror': typeof HorrorIndexRoute
   '/projects': typeof ProjectsIndexRoute
+  '/stories': typeof StoriesIndexRoute
+  '/writing': typeof WritingIndexRoute
   '/api/public/project-doc': typeof ApiPublicProjectDocRoute
   '/horror/listen/$slug': typeof HorrorListenSlugRoute
   '/api/public/project-file/$': typeof ApiPublicProjectFileSplatRoute
@@ -207,9 +247,14 @@ export interface FileRoutesById {
   '/api/roast': typeof ApiRoastRoute
   '/horror/$slug': typeof HorrorSlugRoute
   '/play/ship-it': typeof PlayShipItRoute
+  '/play/sunny-acres': typeof PlaySunnyAcresRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/stories/$slug': typeof StoriesSlugRoute
+  '/writing/$slug': typeof WritingSlugRoute
   '/horror/': typeof HorrorIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/stories/': typeof StoriesIndexRoute
+  '/writing/': typeof WritingIndexRoute
   '/api/public/project-doc': typeof ApiPublicProjectDocRoute
   '/horror/listen/$slug': typeof HorrorListenSlugRoute
   '/api/public/project-file/$': typeof ApiPublicProjectFileSplatRoute
@@ -232,9 +277,14 @@ export interface FileRouteTypes {
     | '/api/roast'
     | '/horror/$slug'
     | '/play/ship-it'
+    | '/play/sunny-acres'
     | '/projects/$slug'
+    | '/stories/$slug'
+    | '/writing/$slug'
     | '/horror/'
     | '/projects/'
+    | '/stories/'
+    | '/writing/'
     | '/api/public/project-doc'
     | '/horror/listen/$slug'
     | '/api/public/project-file/$'
@@ -255,9 +305,14 @@ export interface FileRouteTypes {
     | '/api/roast'
     | '/horror/$slug'
     | '/play/ship-it'
+    | '/play/sunny-acres'
     | '/projects/$slug'
+    | '/stories/$slug'
+    | '/writing/$slug'
     | '/horror'
     | '/projects'
+    | '/stories'
+    | '/writing'
     | '/api/public/project-doc'
     | '/horror/listen/$slug'
     | '/api/public/project-file/$'
@@ -279,9 +334,14 @@ export interface FileRouteTypes {
     | '/api/roast'
     | '/horror/$slug'
     | '/play/ship-it'
+    | '/play/sunny-acres'
     | '/projects/$slug'
+    | '/stories/$slug'
+    | '/writing/$slug'
     | '/horror/'
     | '/projects/'
+    | '/stories/'
+    | '/writing/'
     | '/api/public/project-doc'
     | '/horror/listen/$slug'
     | '/api/public/project-file/$'
@@ -303,9 +363,14 @@ export interface RootRouteChildren {
   ApiRoastRoute: typeof ApiRoastRoute
   HorrorSlugRoute: typeof HorrorSlugRoute
   PlayShipItRoute: typeof PlayShipItRoute
+  PlaySunnyAcresRoute: typeof PlaySunnyAcresRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
+  StoriesSlugRoute: typeof StoriesSlugRoute
+  WritingSlugRoute: typeof WritingSlugRoute
   HorrorIndexRoute: typeof HorrorIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
+  StoriesIndexRoute: typeof StoriesIndexRoute
+  WritingIndexRoute: typeof WritingIndexRoute
   ApiPublicProjectDocRoute: typeof ApiPublicProjectDocRoute
   HorrorListenSlugRoute: typeof HorrorListenSlugRoute
   ApiPublicProjectFileSplatRoute: typeof ApiPublicProjectFileSplatRoute
@@ -432,6 +497,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlayShipItRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/play/sunny-acres': {
+      id: '/play/sunny-acres'
+      path: '/play/sunny-acres'
+      fullPath: '/play/sunny-acres'
+      preLoaderRoute: typeof PlaySunnyAcresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/': {
       id: '/projects/'
       path: '/projects'
@@ -444,6 +516,34 @@ declare module '@tanstack/react-router' {
       path: '/projects/$slug'
       fullPath: '/projects/$slug'
       preLoaderRoute: typeof ProjectsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stories/': {
+      id: '/stories/'
+      path: '/stories'
+      fullPath: '/stories/'
+      preLoaderRoute: typeof StoriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stories/$slug': {
+      id: '/stories/$slug'
+      path: '/stories/$slug'
+      fullPath: '/stories/$slug'
+      preLoaderRoute: typeof StoriesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/writing/': {
+      id: '/writing/'
+      path: '/writing'
+      fullPath: '/writing/'
+      preLoaderRoute: typeof WritingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/writing/$slug': {
+      id: '/writing/$slug'
+      path: '/writing/$slug'
+      fullPath: '/writing/$slug'
+      preLoaderRoute: typeof WritingSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/project-doc': {
@@ -497,9 +597,14 @@ const rootRouteChildren: RootRouteChildren = {
   ApiRoastRoute: ApiRoastRoute,
   HorrorSlugRoute: HorrorSlugRoute,
   PlayShipItRoute: PlayShipItRoute,
+  PlaySunnyAcresRoute: PlaySunnyAcresRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
+  StoriesSlugRoute: StoriesSlugRoute,
+  WritingSlugRoute: WritingSlugRoute,
   HorrorIndexRoute: HorrorIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
+  StoriesIndexRoute: StoriesIndexRoute,
+  WritingIndexRoute: WritingIndexRoute,
   ApiPublicProjectDocRoute: ApiPublicProjectDocRoute,
   HorrorListenSlugRoute: HorrorListenSlugRoute,
   ApiPublicProjectFileSplatRoute: ApiPublicProjectFileSplatRoute,

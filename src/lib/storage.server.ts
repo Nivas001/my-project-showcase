@@ -26,7 +26,7 @@ function baseUrl(): string {
   return (process.env["SUPABASE_URL"] ?? "").replace(/\/$/, "");
 }
 
-function usePrivateBucket(): boolean {
+function isPrivateBucket(): boolean {
   return process.env["SUPABASE_STORAGE_PRIVATE"] === "true";
 }
 
@@ -60,7 +60,7 @@ export async function resolveStorageUrls(
 
   for (const path of pending) map.set(path, publicStorageUrl(path, bucket));
 
-  if (!usePrivateBucket()) return map;
+  if (!isPrivateBucket()) return map;
 
   // Private bucket: upgrade whatever we can to a signed URL, leave the rest.
   try {

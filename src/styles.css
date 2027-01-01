@@ -2975,3 +2975,28 @@ html .act-hog ::selection {
 .si-cta:active {
   box-shadow: 0 2px 0 #a83a26;
 }
+
+/* --------------------------------------------------------------------------
+ * Stories: set like a book, and turned like one
+ * ------------------------------------------------------------------------ */
+
+.tale-page {
+  font-family: "Newsreader", Georgia, serif;
+  font-optical-sizing: auto;
+}
+.tale-rain {
+  animation: tale-rain 0.7s linear infinite;
+}
+@keyframes tale-rain {
+  from {
+    transform: translate(9px, -30px);
+  }
+  to {
+    transform: translate(0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tale-rain {
+    animation: none;
+  }
+}
